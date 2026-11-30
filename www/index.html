@@ -274,7 +274,7 @@ button{transition:background .25s}
 .agemode .agepanel{display:flex}
 .agemode .disp,.agemode .pad{display:none}
 .ahead{display:flex;align-items:center;gap:10px}
-.aback{width:46px;height:46px;border-radius:14px;padding:0;display:flex;align-items:center;justify-content:center;flex:none}
+.aback{width:40px;height:40px;border-radius:12px;padding:0;display:flex;align-items:center;justify-content:center;flex:none}
 .atabs{flex:1;display:flex;background:var(--key);border-radius:14px;padding:4px}
 .atabs button{flex:1;background:transparent;font-size:16px;padding:10px 6px;border-radius:10px;color:var(--dim)}
 .atabs button.on{background:var(--acc);color:#fff}
@@ -712,9 +712,9 @@ button.hico:active{filter:brightness(.88);transform:scale(.94)}
 .mscrim[hidden]{display:none}
 .mscrim.on{opacity:1}
 .mhead{flex:none;display:flex;align-items:center;gap:13px;padding:14px 12px 12px;border-bottom:1px solid rgba(128,128,128,.5);border-bottom:1px solid color-mix(in srgb,var(--txt) 20%,transparent)}
-.mhead .mtx{display:flex;flex-direction:column;gap:1px}
+.mhead .mtx{display:flex;flex-direction:column;gap:2px}
 .mhead small{font-size:12.5px;color:var(--dim)}
-.mhead img{width:42px;height:42px;border-radius:12px;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.mhead img{width:38px;height:38px;border-radius:11px;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .mhead b{font-size:18px;font-weight:600;color:var(--txt);line-height:1.15}
 .mdlist{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 12px);mask-image:linear-gradient(to bottom,transparent 0,#000 12px)}
 .mlbl{font-size:14px;font-weight:500;letter-spacing:.04em;color:var(--dim);padding:14px 12px 5px}
@@ -744,16 +744,24 @@ button.hico:active{filter:brightness(.88);transform:scale(.94)}
 #sheet:not([hidden]),#about:not([hidden]){animation:pgin calc(var(--pgin)*var(--mk,1)) cubic-bezier(.2,.85,.25,1) both}
 #sheet.pgx,#about.pgx{animation:pgout calc(var(--pgout)*var(--mk,1)) cubic-bezier(.4,0,1,1) both;pointer-events:none}
 #sheet .card,#about .card{max-width:480px;height:100%;max-height:none;border-radius:0;background:transparent;box-shadow:none;padding-bottom:0}
-#sheet .shd,#about .ahead{padding:14px 18px;gap:10px;justify-content:flex-start;flex:none}
+#sheet .shd,#about .ahead{padding:10px 18px 6px;gap:10px;justify-content:flex-start;flex:none}
 #sheet .shd h3{flex:1;font-size:20px;font-weight:500}
 #sheet .shd h3 .ic{display:none}
-#sheet .shd .aback,#about .ahead .aback{width:46px;height:46px;margin:0;padding:0;border-radius:14px;background:var(--key);color:var(--txt);display:flex;align-items:center;justify-content:center;flex:none}
-#sheet .shd .aback svg,#about .ahead .aback svg{width:26px;height:26px}
+#sheet .shd .aback,#about .ahead .aback{width:40px;height:40px;margin:0;padding:0;border-radius:12px;background:var(--key);color:var(--txt);display:flex;align-items:center;justify-content:center;flex:none}
+#sheet .shd .aback svg,#about .ahead .aback svg{width:24px;height:24px}
 #about .aboutc{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 22px calc(20px + env(safe-area-inset-bottom,0px))}
 #about .aboutc .ahead{margin:0 -22px 6px;text-align:left}
 #about .aboutc .atitle{flex:1}
 #about #a_close{display:none}
 @media (prefers-reduced-motion:reduce){#sheet:not([hidden]),#about:not([hidden]),#sheet.pgx,#about.pgx{animation:none}}
+/* পেজের হেডার (ও কাপড়/কাঠ/শতকরার ট্যাব) উপরে আটকানো */
+#age,#temp,#wt,#lt,#vlt,#dbt,#tm,#cl,#pcp{padding-top:0}
+#app .ahead{position:sticky;top:0;z-index:6;background:var(--bg);margin:0 -18px -6px;padding:10px 18px 6px}
+#tm .cltabs,#cl .cltabs,#pcp .cltabs{position:sticky;top:56px;z-index:5;background:var(--bg);margin:0 -18px -4px;padding:0 18px 4px}
+#tm .cltabs button,#cl .cltabs button,#pcp .cltabs button{min-height:44px;padding:4px}
+#tm .cftabs button{font-size:15px}
+/* মেনু আইকন: ডিসপ্লের রেখার সঙ্গে সোজা (১২px বাঁয়ে) */
+#mbtn{position:relative;left:-12px}
 /* ছোট মুছুন/রিসেট বাটন: সেটিংসের "ডিফল্ট সেটিংসে ফেরান"-এর মাপ */
 .cfclr{align-self:center;width:auto;max-width:100%;min-height:36px;margin-top:14px;padding:6px 20px;font-size:13.5px;border-radius:12px;box-sizing:border-box}
 #about #a_upd{width:fit-content;max-width:100%;height:36px;margin:12px auto 0;padding:0 20px;font-size:13.5px;border-radius:12px}
@@ -1033,7 +1041,7 @@ document.addEventListener("paste",function(e){if(e.target&&e.target.tagName==="I
 
 var MN=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"],am="age",WD=["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"];
 (function(){var p=document.createElement("div");p.className="agepanel";p.id="age";
-p.innerHTML='<div class="ahead"><button class="aback" id="aback" aria-label="ক্যালকুলেটর"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="atitle">বয়সের ক্যালকুলেটর</div></div><div class="atabs"><button data-am="age" class="on">বয়স</button><button data-am="diff">তারিখের ব্যবধান</button></div>'+
+p.innerHTML='<div class="ahead"><button class="aback" id="aback" aria-label="ক্যালকুলেটর"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="atitle">বয়সের ক্যালকুলেটর</div></div>'+
 '<div class="af"><span id="l1">জন্মতারিখ</span>'+dtHtml("d1")+'</div>'+
 '<div class="af"><div class="alr"><span id="l2">কোন তারিখ পর্যন্ত</span><button class="atoday" id="atoday">আজ</button></div>'+dtHtml("d2")+'</div>'+
 '<div class="ares" id="ares"></div>';
