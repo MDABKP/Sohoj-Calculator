@@ -356,7 +356,7 @@ button{transition:background .25s}
 .menu svg{width:21px;height:21px;flex:none;color:var(--dim)}
 
 .aboutc{text-align:center}
-.aicon{width:84px;height:84px;border-radius:20px;display:block;margin:6px auto 12px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.aicon{width:72px;height:72px;border-radius:17px;display:block;margin:6px auto 12px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .aname{font-size:22px;font-weight:600}
 .aver{color:var(--dim);font-size:14px;margin-top:2px}
 .aby{color:var(--dim);font-size:13px;margin-top:18px}
@@ -766,6 +766,12 @@ button.hico:active{filter:brightness(.88);transform:scale(.94)}
 .cfclr{align-self:center;width:auto;max-width:100%;min-height:36px;margin-top:14px;padding:6px 20px;font-size:13.5px;border-radius:12px;box-sizing:border-box}
 #about #a_upd{width:fit-content;max-width:100%;height:36px;margin:12px auto 0;padding:0 20px;font-size:13.5px;border-radius:12px}
 #about #a_upd svg{width:16px;height:16px}
+#about #a_upd{min-width:220px}
+#about #a_upd.ok{color:#1fa65a;border-color:#1fa65a}
+#about #a_upd.bad{color:#ef4d3a;border-color:#ef4d3a}
+#about #a_upd.ok svg,#about #a_upd.bad svg{display:none}
+#about .chk.pri{width:fit-content;max-width:100%;height:36px;margin:12px auto 0;padding:0 20px;font-size:13.5px;border-radius:12px}
+#about .chk.pri svg{width:16px;height:16px}
 @keyframes pgin{from{opacity:0;transform:translateX(var(--pgdx))}to{opacity:1;transform:none}}
 @keyframes pgout{from{opacity:1;transform:none}to{opacity:0;transform:translateX(var(--pgdx))}}
 .sl-keep{display:block!important}.sndl.sl-keep{display:flex!important}.sndl.mgrp.sl-keep{display:block!important}
@@ -1864,9 +1870,9 @@ document.body.insertAdjacentHTML("beforeend",'<div class="sheet" id="about" hidd
 var REPO="MDABKP/Sohoj-Calculator";
 function openUrl(u){try{if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()){location.href=u}else{window.open(u,"_blank")}}catch(e){window.open(u,"_blank")}}
 var IC_D='<svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>';
-function checkUpdate(){var st=$("aupd"),btn=$("a_upd"),lb=$("a_updl"),dn=$("a_close");st.textContent="";lb.textContent="দেখা হচ্ছে…";btn.disabled=true;btn.style.display="";dn.className="done";var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},8000);
+function checkUpdate(){var st=$("aupd"),btn=$("a_upd"),lb=$("a_updl"),dn=$("a_close");st.textContent="";clearTimeout(btn._rt);btn.classList.remove("ok","bad");var DL="আপডেট আছে কিনা দেখুন",rst=function(){btn.classList.remove("ok","bad");lb.textContent=DL};lb.textContent="দেখা হচ্ছে…";btn.disabled=true;btn.style.display="";dn.className="done";var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},8000);
 fetch("https://api.github.com/repos/"+REPO+"/releases/latest",{headers:{Accept:"application/vnd.github+json"},signal:ctl?ctl.signal:undefined}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){var latest=parseInt(String(d.tag_name||"").replace(/\D/g,""),10),cur=parseInt(String(APP_VERSION).split(".")[1],10),url=d.html_url||("https://github.com/"+REPO+"/releases/latest");if(!isFinite(latest)||!isFinite(cur))throw 0;
-if(latest>cur){var m=document.createElement("div");m.innerHTML="<b>"+conv("নতুন ভার্সন আছে: 1."+latest)+"</b>";var h=document.createElement("div");h.style.cssText="font-size:12.5px;margin-top:4px";h.textContent="চাপলে ডাউনলোড পাতা ব্রাউজারে খুলবে। সেখান থেকে release লেখা APK নামিয়ে ইনস্টল করুন।";var a=document.createElement("button");a.className="chk pri";a.innerHTML=IC_D+"<span>নতুন ভার্সন ডাউনলোড করুন</span>";a.onclick=function(){openUrl(url)};st.appendChild(m);st.appendChild(h);st.appendChild(a);btn.style.display="none";dn.className="done sec"}else{st.textContent="✔ আপনি সর্বশেষ ভার্সনেই আছেন।"}}).catch(function(){st.textContent="আপডেট দেখা যায়নি। ইন্টারনেট চালু আছে কিনা দেখে পরে চেষ্টা করুন।"}).then(function(){clearTimeout(tm);btn.disabled=false;lb.textContent="আপডেট আছে কিনা দেখুন"})}
+if(latest>cur){var m=document.createElement("div");m.innerHTML="<b>"+conv("নতুন ভার্সন আছে: 1."+latest)+"</b>";var h=document.createElement("div");h.style.cssText="font-size:12.5px;margin-top:4px";h.textContent="চাপলে ডাউনলোড পাতা ব্রাউজারে খুলবে। সেখান থেকে release লেখা APK নামিয়ে ইনস্টল করুন।";var a=document.createElement("button");a.className="chk pri";a.innerHTML=IC_D+"<span>নতুন ভার্সন ডাউনলোড করুন</span>";a.onclick=function(){openUrl(url)};st.appendChild(m);st.appendChild(h);st.appendChild(a);btn.style.display="none";lb.textContent=DL;dn.className="done sec"}else{lb.textContent="✔ সর্বশেষ ভার্সনেই আছেন";btn.classList.add("ok");btn._rt=setTimeout(rst,3000)}}).catch(function(){st.textContent="আপডেট দেখা যায়নি। ইন্টারনেট চালু আছে কিনা দেখে পরে চেষ্টা করুন।";lb.textContent="✖ দেখা যায়নি";btn.classList.add("bad");btn._rt=setTimeout(rst,3000)}).then(function(){clearTimeout(tm);btn.disabled=false})}
 $("a_upd").onclick=checkUpdate;
 function openAbout(){$("aver").textContent=conv("সংস্করণ "+APP_VERSION);
  try{var pn=performance.getEntriesByType("navigation")[0],fc=performance.getEntriesByName("first-contentful-paint")[0],t=[];
