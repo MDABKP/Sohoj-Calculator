@@ -2,11 +2,26 @@
 
 বাংলা ইন্টারফেসের একটা দ্রুত ও সহজ অ্যান্ড্রয়েড ক্যালকুলেটর। সাথে কাপড়, কাঠ, বয়স ও ইউনিট রূপান্তরের হিসাবও আছে।
 
+**AMOLED থিম**
+
 <p>
-<img src="screenshots/01-calculator.png" width="180">
-<img src="screenshots/02-menu.png" width="180">
-<img src="screenshots/03-cloth.png" width="180">
-<img src="screenshots/05-timber.png" width="180">
+<img src="screenshots/01-amoled-calculator.png" width="180" alt="AMOLED থিমে ক্যালকুলেটর">
+<img src="screenshots/02-amoled-menu.png" width="180" alt="AMOLED থিমে মূল মেনু">
+</p>
+
+**পেস্টেল থিম**
+
+<p>
+<img src="screenshots/03-pastel-calculator.png" width="180" alt="পেস্টেল থিমে ক্যালকুলেটর">
+<img src="screenshots/04-pastel-menu.png" width="180" alt="পেস্টেল থিমে মূল মেনু">
+</p>
+
+**কাপড়, শতকরা ও কাঠের হিসাব**
+
+<p>
+<img src="screenshots/05-cloth.png" width="180" alt="কাপড়ের হিসাব">
+<img src="screenshots/06-percent.png" width="180" alt="শতকরা হিসাব">
+<img src="screenshots/07-timber.png" width="180" alt="কাঠের CFT হিসাব">
 </p>
 
 ## ডাউনলোড
