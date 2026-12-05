@@ -275,9 +275,9 @@ button{transition:background .25s}
 .agemode .disp,.agemode .pad{display:none}
 .ahead{display:flex;align-items:center;gap:10px}
 .aback{width:40px;height:40px;border-radius:12px;padding:0;display:flex;align-items:center;justify-content:center;flex:none}
-.atabs{flex:1;display:flex;background:var(--key);border-radius:14px;padding:4px}
-.atabs button{flex:1;background:transparent;font-size:16px;padding:10px 6px;border-radius:10px;color:var(--dim)}
-.atabs button.on{background:var(--acc);color:#fff}
+
+
+
 .af{display:flex;flex-direction:column;gap:6px;font-size:15px;color:var(--dim)}
 .ain{display:flex;gap:8px}
 .af input{flex:1;min-width:0;height:48px;border:0;border-radius:14px;background:var(--key);color:var(--txt);font-size:18px;padding:0 14px;font-family:inherit}
@@ -300,7 +300,7 @@ button{transition:background .25s}
 
 .dt select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%239a9ba0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;background-size:11px 8px;padding:0 24px 0 10px;font-size:17px;text-overflow:ellipsis}
 .alr{display:flex;justify-content:space-between;align-items:center}
-.alr .atoday{padding:6px 18px;font-size:15px}
+.alr .atoday{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;font-size:14px;line-height:1} .adiv{flex:none;height:1px;margin:3px 16px;background:rgba(128,128,128,.4);background:color-mix(in srgb,var(--txt) 20%,transparent)} .dt select{transition:box-shadow .25s} .dt.tdy select{box-shadow:inset 0 0 0 1.5px var(--acc)}
 
 .main{--fw:44px}.sub{--fw:30px}
 .main.fl,.sub.fl{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 var(--fw));mask-image:linear-gradient(to right,transparent 0,#000 var(--fw))}
@@ -644,13 +644,11 @@ button.hico:active{filter:brightness(.88);transform:scale(.94)}
 .af input,.dt select,.dt input,.wsel,.tmhms input{border:1.5px solid var(--line);border:1.5px solid color-mix(in srgb,var(--txt) 32%,transparent)}
 .wsel{font-size:18px}
 .cfg.g4c small.bl,.cfg.g3c small.bl{display:none}
-/* v42: বয়সের ট্যাব — আলাদা বোতাম, ধূসর কন্টেইনার নেই */
-.atabs{background:transparent;padding:0;gap:6px;border-radius:0}
-.atabs button{min-width:0;min-height:48px;border:0;background:var(--key);color:var(--txt);padding:8px 10px;border-radius:12px;line-height:1.25;font-family:inherit;white-space:nowrap}
-.atabs button[data-am=diff]{flex:1.35}
-.atabs button.on{background:var(--acc);color:#fff}
-.agepanel>.atabs{flex:none}
-@media (max-width:340px){.atabs button{font-size:14px;padding:8px 8px}}
+
+
+
+
+
 .astart{color:var(--dim);font-size:12.5px;margin-top:2px}
 .pcpanel{display:none;flex:1;min-height:0;overflow-y:auto;flex-direction:column;gap:14px;padding:14px 18px calc(16px + env(safe-area-inset-bottom,0px))} .pcmode .pcpanel{display:flex} .pcmode .disp,.pcmode .pad{display:none} .pcpanel input{-webkit-user-select:text;user-select:text} #pcbody{display:flex;flex-direction:column;gap:12px} .pcsent{font-size:18px;line-height:1.55;font-weight:500;color:var(--txt)} .pcsent b{font-weight:600} .pcsent .pe{color:var(--dim)} .pcsent .pf{color:var(--acc)} .pcg{align-items:end} .pcg label .bl,.pcg label small.bl{display:none!important} .pcans{display:flex;flex-direction:column;gap:2px} .pcl{font-size:13px;color:var(--dim)} .pcans .tmbig{font-size:34px;font-weight:600;padding:0 0 6px} .pcans .tmbig.pcd{color:var(--dim)} .pcans .terr{font-size:14px} .pcans .cfa{margin-top:8px}.pcans .cfa[hidden]{display:none} .pcnote{font-size:13px;line-height:1.6;color:var(--dim)}
 .sbody .cfclr{display:block;margin:36px auto 28px;width:auto;max-width:100%;min-height:36px;padding:6px 20px;font-size:13.5px;border-radius:12px;box-sizing:border-box}
@@ -780,7 +778,7 @@ button.hico:active{filter:brightness(.88);transform:scale(.94)}
 @keyframes slin{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
 @keyframes slout{from{opacity:1;transform:none}to{opacity:0;transform:translateX(28px)}}
 @media (prefers-reduced-motion:reduce){.agemode .agepanel,.tempmode .temppanel,.wtmode .wtpanel,.ltmode .ltpanel,.vlmode .vlpanel,.dbmode .dbpanel,.tmmode .tmpanel,.clmode .clpanel,.pcmode .pcpanel{animation:none}#app .pgout{display:none!important}.sl-in>*,.sl-out>*{animation:none}}
-</style>
+ .dbox{display:flex;align-items:center;height:52px;border-radius:14px;background:var(--key);box-shadow:inset 0 0 0 1.5px transparent;transition:box-shadow .15s} .dbox:focus-within{box-shadow:inset 0 0 0 1.5px var(--acc)} .dusel{position:relative;flex:0 0 46%;min-width:0;height:100%} .dsel{width:100%;height:100%;border:0;background:transparent;color:var(--txt);font-size:16px;font-family:inherit;padding:0 30px 0 14px;-webkit-appearance:none;appearance:none;text-overflow:ellipsis;outline:none;border-radius:14px 0 0 14px} .dar{position:absolute;right:12px;top:50%;transform:translateY(-52%);font-size:24px;line-height:1;color:var(--dim);pointer-events:none} .af .dbox input{flex:1;min-width:0;height:100%;border:0;border-radius:0 14px 14px 0;background:transparent;text-align:right;font-size:22px;padding:0 16px 0 6px;outline:none} .dswap{align-self:center;position:relative;z-index:2;display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin:-12px 0;border:3px solid var(--bg);border-radius:50%;background:var(--key);color:var(--acc);padding:0}  .dsel{pointer-events:none} .dusel{cursor:pointer;-webkit-tap-highlight-color:transparent} .usw{position:fixed;left:0;top:0;right:0;bottom:0;z-index:18;display:flex;align-items:flex-end;justify-content:center} .usw[hidden]{display:none} .usc{position:absolute;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,.52);opacity:0;transition:opacity calc(.26s*var(--mk,1)) ease} .usw.on .usc{opacity:1} .ush{--ub:var(--key);--ul:rgba(128,128,128,.4);--ua:rgba(245,144,10,.2);position:relative;display:flex;flex-direction:column;box-sizing:border-box;width:calc(100% - 40px);max-width:520px;max-height:75vh;margin:0;overflow:hidden;border-radius:24px 24px 0 0;background:var(--ub);border:1px solid var(--ul);border-bottom:0;box-shadow:0 -8px 28px rgba(0,0,0,.4);transform:translateY(105%);transition:transform calc(.32s*var(--mk,1)) cubic-bezier(.2,.85,.25,1)} @supports (color:color-mix(in srgb,red,blue)){.ush{--ub:color-mix(in srgb,var(--key) 90%,var(--txt));--ul:color-mix(in srgb,var(--txt) 20%,transparent);--ua:color-mix(in srgb,var(--acc) 22%,transparent)}} .usw.on .ush{transform:none} .uh{flex:none;padding:16px 18px 12px;font-size:16px;font-weight:500;color:var(--txt)} .uhl{flex:none;height:1px;margin:0 16px;background:var(--ul)} .ul{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))} .uit{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:14px 16px;border:0;border-radius:16px;background:transparent;color:var(--txt);font-size:17px;font-family:inherit;text-align:left} .uit:active{background:var(--ua)} .uit.on{background:var(--ua);color:var(--acc)} .uck{font-size:18px;color:var(--acc)} @media (prefers-reduced-motion:reduce){.usc,.ush{transition:none}} .dt .dw{position:relative;min-width:0;cursor:pointer;-webkit-tap-highlight-color:transparent} .dt .dw1{flex:0 0 26%} .dt .dw2{flex:1 1 0} .dt .dw3{flex:0 0 27%} .dt .dw select{width:100%;pointer-events:none} .uit.em{color:var(--dim)} .uit.em.on{color:var(--acc)} </style>
 </head>
 <body>
 <div id="splash"><div class="slogo"><img src="data:image/webp;base64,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" alt=""></div></div>
@@ -1045,11 +1043,13 @@ pop.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)
 });
 document.addEventListener("paste",function(e){if(e.target&&e.target.tagName==="INPUT")return;var t=(e.clipboardData||window.clipboardData).getData("text");if(t)pasteNum(t)});
 
-var MN=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"],am="age",WD=["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"];
+var MN=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"],WD=["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"];
 (function(){var p=document.createElement("div");p.className="agepanel";p.id="age";
 p.innerHTML='<div class="ahead"><button class="aback" id="aback" aria-label="ক্যালকুলেটর"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="atitle">বয়সের ক্যালকুলেটর</div></div>'+
 '<div class="af"><span id="l1">জন্মতারিখ</span>'+dtHtml("d1")+'</div>'+
-'<div class="af"><div class="alr"><span id="l2">কোন তারিখ পর্যন্ত</span><button class="atoday" id="atoday">আজ</button></div>'+dtHtml("d2")+'</div>'+
+'<div class="adiv"></div>'+
+'<div class="af"><div class="alr"><span id="l2">কোন তারিখ পর্যন্ত</span><button class="atoday" id="atoday"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>আজকের তারিখ</button></div>'+dtHtml("d2")+'</div>'+
+'<button class="cfclr" id="aclr">মুছুন</button>'+
 '<div class="ares" id="ares"></div>';
 $("app").appendChild(p)})();
 function dim(y,m){return new Date(y,m,0).getDate()}
@@ -1062,13 +1062,13 @@ function ageCalc(){
   var r=$("ares"),v1=$("d1").value,v2=$("d2").value;
   if(!v1||!v2){r.innerHTML='<div class="aerr">দুটো তারিখই ঠিকভাবে দিন (দিন, মাস ও 4 অঙ্কের সাল)</div>';return}
   var a=pd(v1),b=pd(v2);
-  if(dn(a)>dn(b)){if(am==="diff"){var sw=a;a=b;b=sw}else{r.innerHTML='<div class="aerr">জন্মতারিখ শেষ তারিখের আগে হতে হবে</div>';return}}
+  if(dn(a)>dn(b)){r.innerHTML='<div class="aerr">জন্মতারিখ শেষ তারিখের আগে হতে হবে</div>';return}
   var mo=(b.y-a.y)*12+(b.m-a.m);if(b.d<a.d)mo--;
   var an=addM(a,mo);if(dn(an)>dn(b)){mo--;an=addM(a,mo)}
   while(dn(addM(a,mo+1))<=dn(b)){mo++;an=addM(a,mo)}
   var days=dn(b)-dn(a),yy=Math.floor(mo/12),mm=mo%12,dd=dn(b)-dn(an);
   var h='<div class="abig">'+yy+' বছর '+mm+' মাস '+dd+' দিন</div>'+arow("মোট মাস",fmtNum(String(mo)))+arow("মোট সপ্তাহ",fmtNum(String(Math.floor(days/7)))+" সপ্তাহ "+(days%7)+" দিন")+arow("মোট দিন",fmtNum(String(days)))+arow("মোট ঘণ্টা",fmtNum(String(days*24)));
-  if(am==="age"){
+  {
     h+=arow("জন্মবার",WD[new Date(a.y,a.m-1,a.d).getDay()]);
     var ny=b.y,nx={y:ny,m:a.m,d:Math.min(a.d,dim(ny,a.m))};
     if(dn(nx)<dn(b)){ny++;nx={y:ny,m:a.m,d:Math.min(a.d,dim(ny,a.m))}}
@@ -1077,13 +1077,7 @@ function ageCalc(){
   }
   h+='<div class="aact"><button data-act="copy">কপি</button><button data-act="share">শেয়ার</button></div>';r.innerHTML=h;
 }
-function setMode(m){
-  am=m;document.querySelectorAll("[data-am]").forEach(function(b){b.classList.toggle("on",b.dataset.am===m)});
-  $("l1").textContent=m==="age"?"জন্মতারিখ":"শুরুর তারিখ";
-  $("l2").textContent=m==="age"?"কোন তারিখ পর্যন্ত":"শেষ তারিখ";
-  if(m==="age"){var b=load("calc_birth");if(b)$("d1").value=b}
-  ageCalc();
-}
+var aClr=0,aClrT;
 $("abtn").addEventListener("click",function(){
   $("app").classList.add("agemode");
   if(!$("d2").value)$("d2").value=tstr();
@@ -1092,19 +1086,22 @@ $("abtn").addEventListener("click",function(){
 });
 $("aback").addEventListener("click",function(){$("app").classList.remove("agemode")});
 $("age").addEventListener("click",function(e){
-  var t=e.target.closest("[data-am]");if(t)setMode(t.dataset.am);
-  if(e.target.id==="atoday"){$("d2").value=tstr();ageCalc()}
+  if(e.target.closest("#atoday")){$("d2").value=tstr();ageCalc();var dd2=$("d2");dd2.classList.add("tdy");setTimeout(function(){dd2.classList.remove("tdy")},700);return}
+  if(e.target.closest("#aclr")){var cb=$("aclr");
+   if(!aClr){aClr=1;cb.textContent="আবার চাপুন";cb.classList.add("arm");clearTimeout(aClrT);aClrT=setTimeout(function(){aClr=0;cb.textContent="মুছুন";cb.classList.remove("arm")},3000);return}
+   aClr=0;clearTimeout(aClrT);cb.textContent="মুছুন";cb.classList.remove("arm");
+   $("d1").value="";$("d2").value="";save("calc_birth","");ageCalc()}
 });
 ["input","change"].forEach(function(ev){$("age").addEventListener(ev,function(e){
-  if(e.target.closest("#d1")&&am==="age"&&$("d1").value)save("calc_birth",$("d1").value);
+  if(e.target.closest("#d1")&&$("d1").value)save("calc_birth",$("d1").value);
   if(e.target.closest(".dt"))ageCalc();
 })});
 
 function dtHtml(id){var d='<option value="">দিন</option>',m='<option value="">মাস</option>';
- for(var i=1;i<=31;i++)d+='<option value="'+i+'">'+i+'</option>';
+ for(var i=1;i<=31;i++)d+='<option value="'+i+'">'+(i<10?"0"+i:i)+'</option>';
  MN.forEach(function(n,i){m+='<option value="'+(i+1)+'">'+n+'</option>'});
  var y='<option value="">সাল</option>';for(var yr=new Date().getFullYear()+10;yr>=1900;yr--)y+='<option value="'+yr+'">'+yr+'</option>';
- return '<div class="dt" id="'+id+'"><select class="dd">'+d+'</select><select class="mm">'+m+'</select><select class="yy">'+y+'</select></div>'}
+ return '<div class="dt" id="'+id+'"><div class="dw dw1" role="button" tabindex="0"><select class="dd" tabindex="-1" aria-hidden="true">'+d+'</select></div><div class="dw dw2" role="button" tabindex="0"><select class="mm" tabindex="-1" aria-hidden="true">'+m+'</select></div><div class="dw dw3" role="button" tabindex="0"><select class="yy" tabindex="-1" aria-hidden="true">'+y+'</select></div></div>'}
 function toEn(s){return String(s).replace(/[০-৯]/g,function(c){return BN.indexOf(c)})}
 function conv(s){return S.bn?String(s).replace(/[0-9]/g,function(c){return BN[+c]}):String(s)}
 function dtGet(el){var d=+el.querySelector(".dd").value,m=+el.querySelector(".mm").value,ys=toEn(el.querySelector(".yy").value).replace(/\D/g,""),y=+ys;
@@ -1113,7 +1110,7 @@ function dtGet(el){var d=+el.querySelector(".dd").value,m=+el.querySelector(".mm
 function dtSet(el,v){var dd=el.querySelector(".dd"),mm=el.querySelector(".mm"),yy=el.querySelector(".yy");
  if(!v){dd.value="";mm.value="";yy.value="";return}
  var p=pd(v);dd.value=String(p.d);mm.value=String(p.m);yy.value=String(p.y)}
-function dtLabel(id){var v=$(id).value;if(!v)return "";var p=pd(v);return p.d+" "+MN[p.m-1]+" "+p.y}
+function dtLabel(id){var v=$(id).value;if(!v)return "";var p=pd(v);return String(p.d).padStart(2,"0")+" "+MN[p.m-1]+" "+p.y}
 ["d1","d2"].forEach(function(id){var el=$(id);Object.defineProperty(el,"value",{get:function(){return dtGet(el)},set:function(v){dtSet(el,v)},configurable:true})});
 function bnConv(el){if(!S.bn||!el)return;var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n;
  while(n=w.nextNode()){n.nodeValue=n.nodeValue.replace(/[0-9]/g,function(c){return BN[+c]})}}
@@ -1122,11 +1119,11 @@ var _rh=renderHist;renderHist=function(){_rh();bnConv($("hist"))};
 var _ac=ageCalc;ageCalc=function(){_ac();bnConv($("ares"))};
 function applyBn(){
  document.querySelectorAll("#pad button").forEach(function(b){var k=b.dataset.k;if(/^\d$/.test(k))b.textContent=S.bn?BN[+k]:k});
- document.querySelectorAll(".dd option,.yy option").forEach(function(o){if(o.value)o.textContent=S.bn?o.value.replace(/\d/g,function(c){return BN[+c]}):o.value});
+ document.querySelectorAll(".dd option,.yy option").forEach(function(o){if(o.value){var x=o.value;if(x.length<2&&o.parentNode.classList.contains("dd"))x="0"+x;o.textContent=S.bn?x.replace(/\d/g,function(c){return BN[+c]}):x}});
  render();if(histOpen)renderHist();ageCalc();
 }
 function ageTextOut(){var r=$("ares"),big=r.querySelector(".abig");if(!big)return "";
- var L=[(am==="age"?"জন্মতারিখ: ":"শুরু: ")+conv(dtLabel("d1")),(am==="age"?"হিসাব করা তারিখ: ":"শেষ: ")+conv(dtLabel("d2")),big.textContent];
+ var L=["জন্মতারিখ: "+conv(dtLabel("d1")),"হিসাব করা তারিখ: "+conv(dtLabel("d2")),big.textContent];
  r.querySelectorAll(".arow").forEach(function(x){var s=x.querySelectorAll("span");L.push(s[0].textContent+": "+s[1].textContent)});
  return L.join("\n")}
 function shareText(t){
@@ -1183,164 +1180,98 @@ document.addEventListener("click",function(e){if(e.target.closest("#menu [data-m
 var _abT=applyBn;applyBn=function(){_abT();tLabels();var el=$(TU[tSrc]);if(el.value!==""){el.value=conv(toEn(el.value));tCalc(tSrc)}};
 tLabels();
 
-/* ===== ওজন রূপান্তর ===== */
-var WU=[["mg","মিলিগ্রাম",0.001],["ratti","রতি",0.1215],["ana","আনা",0.729],["g","গ্রাম",1],["bhori","ভরি / তোলা",11.664],["oz","আউন্স",28.349523125],["chhatak","ছটাক",58.32],["poa","পোয়া",233.28],["lb","পাউন্ড",453.59237],["ser","সের",933.12],["kg","কেজি",1000],["mon","মণ",37324.8],["quintal","কুইন্টাল",100000],["ton","মেট্রিক টন",1000000]],wUnit="kg",wG=0,wOut="";
-function wIdx(k){for(var i=0;i<WU.length;i++)if(WU[i][0]===k)return i;return -1}
-(function(){var sv=load("calc_wunit");if(sv&&wIdx(sv)>=0)wUnit=sv})();
-(function(){var p=document.createElement("div");p.className="wtpanel";p.id="wt";
- var opts=WU.map(function(u){return '<option value="'+u[0]+'">'+u[1]+'</option>'}).join("");
- p.innerHTML='<div class="ahead"><button class="aback" id="wback" aria-label="ক্যালকুলেটর"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="atitle">ওজন রূপান্তর</div></div>'+
- '<div class="af"><span>ওজন লিখুন ও ইউনিট বাছুন</span><div class="ain"><input id="wv" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><select class="wsel" id="wu">'+opts+'</select></div></div>'+
- '<div class="terr" id="werr"></div><div class="ares wres" id="wres" hidden></div><div class="tnote" id="wnote"></div>';
- $("app").appendChild(p);$("wu").value=wUnit})();
-function wNum(s){s=toEn(s).replace(/,/g,"").trim();if(s===""||s===".")return null;if(!/^\d*\.?\d*$/.test(s))return NaN;return parseFloat(s)}
-function wFmt(x){if(x>=1e15)return fmtVal(x);var t=plain(parseFloat(x.toPrecision(8)));return t===null?fmtVal(x):fmtNum(t)}
-function wLabels(){$("wnote").textContent=conv("1 ভরি = 1 তোলা = 11.664 গ্রাম = 16 আনা  ·  1 আনা = 6 রতি\n1 সের = 80 ভরি = 933.12 গ্রাম = 4 পোয়া = 16 ছটাক  ·  1 মণ = 40 সের")}
-function wCalc(){
- var v=wNum($("wv").value),err=$("werr"),box=$("wres");err.textContent="";box.hidden=true;wOut="";
- if(v===null)return;
- if(isNaN(v)){err.textContent="সঠিক সংখ্যা লিখুন";return}
- if(v>1e12){err.textContent="সংখ্যাটি অনেক বড়";return}
- var si=wIdx(wUnit);wG=v*WU[si][2];
- var h="",L=[conv(wFmt(v))+" "+WU[si][1]+" ="];
- WU.forEach(function(u){var t=conv(wFmt(wG/u[2]));if(u[0]!==wUnit)L.push(t+" "+u[1]);
-  h+='<div class="wrow'+(u[0]===wUnit?" on":"")+'" data-wu="'+u[0]+'"><span>'+u[1]+'</span><span>'+t+'</span></div>'});
- wOut=L.join("\n");
- box.innerHTML=h+'<div class="aact"><button data-act="wcopy">কপি</button><button data-act="wshare">শেয়ার</button></div>';box.hidden=false;
+/* ===== রূপান্তর (ওজন, দৈর্ঘ্য, তরল, ডেটা): দুই ঘরেই সংখ্যা ও ইউনিট ===== */
+/* ইউনিট বাছার তালিকা: নিচ থেকে উঠে আসা, চারকোণা গোল */
+var usW=document.createElement("div");usW.className="usw";usW.hidden=true;usW.innerHTML='<div class="usc"></div><div class="ush"></div>';document.body.appendChild(usW);
+var usS=null;
+function usIsOpen(){return !usW.hidden&&usW.classList.contains("on")}
+function usOpen(sel){
+ if(!sel)return;usS=sel;var sh=usW.querySelector(".ush"),h="",cl=sel.classList,ttl=cl.contains("dd")?"দিন বাছুন":cl.contains("mm")?"মাস বাছুন":cl.contains("yy")?"সাল বাছুন":"ইউনিট বাছুন";
+ for(var i=0;i<sel.options.length;i++){var o=sel.options[i],on=o.value===sel.value;
+  h+='<button type="button" class="uit'+(on?" on":"")+(o.value===""?" em":"")+'" role="option" data-v="'+o.value+'"><span>'+o.text+'</span><span class="uck">'+(on?"✓":"")+'</span></button>'}
+ sh.innerHTML='<div class="uh">'+ttl+'</div><div class="uhl"></div><div class="ul" role="listbox">'+h+'</div>';usW.hidden=false;
+ var ul=sh.querySelector(".ul"),cur=ul.querySelector(".uit.on");if((!cur||cur.classList.contains("em"))&&cl.contains("yy"))cur=ul.querySelector('.uit[data-v="'+new Date().getFullYear()+'"]');ul.scrollTop=cur?Math.max(0,cur.offsetTop-(ul.clientHeight-cur.offsetHeight)/2):0;
+ void sh.offsetHeight;usW.classList.add("on");
 }
-$("wv").addEventListener("input",function(){var x=this.value,y=x.replace(/[^0-9০-৯.]/g,"");if(x!==y)this.value=y;wCalc()});
-$("wu").addEventListener("change",function(){wUnit=this.value;save("calc_wunit",wUnit);wCalc()});
-$("wt").addEventListener("click",function(e){
- var r=e.target.closest("[data-wu]"),ac=e.target.closest("[data-act]");
- if(r){var k=r.dataset.wu,i=wIdx(k);if(i<0||k===wUnit)return;var x=wG/WU[i][2];if(!(x<=1e12))return;
-  var t=plain(parseFloat(x.toPrecision(12)));if(t===null)return;
-  wUnit=k;$("wu").value=k;save("calc_wunit",k);$("wv").value=conv(t);wCalc();return}
- if(ac&&wOut){if(ac.dataset.act==="wcopy")copyText(wOut).then(function(ok){toast(ok?"কপি হয়েছে":"কপি করা যায়নি")});else shareText(wOut)}
+function usClose(){usW.classList.remove("on");setTimeout(function(){if(!usW.classList.contains("on"))usW.hidden=true},320)}
+usW.addEventListener("click",function(e){
+ var b=e.target.closest(".uit");
+ if(b){var v=b.dataset.v;if(usS&&usS.value!==v){usS.value=v;usS.dispatchEvent(new Event("change",{bubbles:true}))}usClose();return}
+ if(!e.target.closest(".ush"))usClose();
 });
-$("wback").addEventListener("click",function(){$("app").classList.remove("wtmode")});
-document.addEventListener("click",function(e){if(e.target.closest("#menu [data-m=wt]"))$("app").classList.add("wtmode")});
-var _abW=applyBn;applyBn=function(){_abW();wLabels();var el=$("wv");if(el.value!=="")el.value=conv(toEn(el.value));wCalc()};
-wLabels();
-/* ===== দৈর্ঘ্য রূপান্তর ===== */
-var LU=[["mm","মিলিমিটার",0.001],["cm","সেন্টিমিটার",0.01],["in","ইঞ্চি",0.0254],["giri","গিরা",0.05715],["ft","ফুট",0.3048],["hat","হাত",0.4572],["gaj","গজ",0.9144],["m","মিটার",1],["rashi","রশি",5.0292],["km","কিলোমিটার",1000],["mi","মাইল",1609.344]],lUnit="m",lG=0,lOut="";
-function lIdx(k){for(var i=0;i<LU.length;i++)if(LU[i][0]===k)return i;return -1}
-(function(){var sv=load("calc_lunit");if(sv&&lIdx(sv)>=0)lUnit=sv})();
-(function(){var p=document.createElement("div");p.className="ltpanel";p.id="lt";
- var opts=LU.map(function(u){return '<option value="'+u[0]+'">'+u[1]+'</option>'}).join("");
- p.innerHTML='<div class="ahead"><button class="aback" id="lback" aria-label="ক্যালকুলেটর"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="atitle">দৈর্ঘ্য রূপান্তর</div></div>'+
- '<div class="af"><span>দৈর্ঘ্য লিখুন ও ইউনিট বাছুন</span><div class="ain"><input id="lv" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><select class="wsel" id="lu">'+opts+'</select></div></div>'+
- '<div class="terr" id="lerr"></div><div class="ares lres" id="lres" hidden></div><div class="tnote" id="lnote"></div>';
- $("app").appendChild(p);$("lu").value=lUnit})();
-function lNum(s){s=toEn(s).replace(/,/g,"").trim();if(s===""||s===".")return null;if(!/^\d*\.?\d*$/.test(s))return NaN;return parseFloat(s)}
-function lFmt(x){if(x>=1e15)return fmtVal(x);var t=plain(parseFloat(x.toPrecision(8)));return t===null?fmtVal(x):fmtNum(t)}
-function lLabels(){$("lnote").textContent=conv("1 গজ = 36 ইঞ্চি = 2 হাত = 16 গিরা\n1 হাত = 18 ইঞ্চি = 8 গিরা  ·  1 গিরা = 2.25 ইঞ্চি\n1 রশি = 16.5 ফুট  ·  1 ফুট = 12 ইঞ্চি")}
-function lCalc(){
- var v=lNum($("lv").value),err=$("lerr"),box=$("lres");err.textContent="";box.hidden=true;lOut="";
- if(v===null)return;
- if(isNaN(v)){err.textContent="সঠিক সংখ্যা লিখুন";return}
- if(v>1e12){err.textContent="সংখ্যাটি অনেক বড়";return}
- var si=lIdx(lUnit);lG=v*LU[si][2];
- var h="",L=[conv(lFmt(v))+" "+LU[si][1]+" ="];
- LU.forEach(function(u){var t=conv(lFmt(lG/u[2]));if(u[0]!==lUnit)L.push(t+" "+u[1]);
-  h+='<div class="wrow'+(u[0]===lUnit?" on":"")+'" data-lu="'+u[0]+'"><span>'+u[1]+'</span><span>'+t+'</span></div>'});
- lOut=L.join("\n");
- box.innerHTML=h+'<div class="aact"><button data-act="lcopy">কপি</button><button data-act="lshare">শেয়ার</button></div>';box.hidden=false;
+document.addEventListener("click",function(e){var w=e.target.closest(".dt .dw");if(w)usOpen(w.querySelector("select"))});
+function mkConv(c){
+ var p=c.p,U=c.U,u=[c.d1,c.d2],src=1,g=0,out="";
+ function idx(k){for(var i=0;i<U.length;i++)if(U[i][0]===k)return i;return -1}
+ function el(n){return $(p+(n===1?"v":"v2"))}
+ function sel(n){return $(p+(n===1?"u":"u2"))}
+ function num(s){s=toEn(s).replace(/,/g,"").trim();if(s===""||s===".")return null;if(!/^\d*\.?\d*$/.test(s))return NaN;return parseFloat(s)}
+ function fmt(x){if(x>=1e15)return fmtVal(x);var t=plain(parseFloat(x.toPrecision(c.prec)));return t===null?fmtVal(x):fmtNum(t)}
+ var s1=load(c.k1),s2=load(c.k2);if(s1&&idx(s1)>=0)u[0]=s1;if(s2&&idx(s2)>=0)u[1]=s2;
+ var P=document.createElement("div");P.className=c.cls;P.id=c.id;
+ var opts=U.map(function(x){return '<option value="'+x[0]+'">'+x[1]+'</option>'}).join("");
+ var inp=function(i){return '<input id="'+p+i+'" type="text" inputmode="decimal" autocomplete="off" placeholder="0">'};
+ var bx=function(vi,ui){return '<div class="dbox"><div class="dusel" role="button" tabindex="0"><select class="dsel" tabindex="-1" aria-hidden="true" id="'+p+ui+'">'+opts+'</select><span class="dar">›</span></div>'+inp(vi)+'</div>'};
+ P.innerHTML='<div class="ahead"><button class="aback" id="'+p+'back" aria-label="ক্যালকুলেটর"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="atitle">'+c.title+'</div></div>'+
+  '<div class="af"><span>'+c.hint+'</span>'+bx("v","u")+
+  '<button class="dswap" id="'+p+'sw" aria-label="অদলবদল"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v16M8 4L4 8M8 4l4 4M16 20V4M16 20l-4-4M16 20l4-4"/></svg></button>'+
+  ''+bx("v2","u2")+'</div>'+(c.extra||"")+
+  '<div class="terr" id="'+p+'err"></div><div class="ares '+p+'res" id="'+p+'res" hidden></div><div class="tnote" id="'+p+'note"></div>';
+ $("app").appendChild(P);sel(1).value=u[0];sel(2).value=u[1];
+ function labels(){$(p+"note").textContent=conv(c.note())}
+ function calc(){
+  var s=src,o=3-s,v=num(el(s).value),err=$(p+"err"),box=$(p+"res");err.textContent="";box.hidden=true;out="";
+  if(v===null){el(o).value="";return}
+  if(isNaN(v)){err.textContent="সঠিক সংখ্যা লিখুন";el(o).value="";return}
+  if(v>c.max){err.textContent="সংখ্যাটি অনেক বড়";el(o).value="";return}
+  var si=idx(u[s-1]),oi=idx(u[o-1]);g=v*U[si][2];
+  var x=g/U[oi][2],t=x<1e15?plain(parseFloat(x.toPrecision(12))):null;
+  el(o).value=conv(t===null?fmtVal(x):t);
+  var h="",L=[conv(fmt(v))+" "+U[si][1]+" ="];
+  U.forEach(function(w){var q=conv(fmt(g/w[2]));if(w[0]!==u[s-1])L.push(q+" "+w[1]);
+   h+='<div class="wrow'+(w[0]===u[o-1]?" on":"")+'" data-'+p+'u="'+w[0]+'"><span>'+w[1]+'</span><span>'+q+'</span></div>'});
+  out=L.join("\n");
+  box.innerHTML=h+'<div class="aact"><button data-act="'+p+'copy">কপি</button><button data-act="'+p+'share">শেয়ার</button></div>';box.hidden=false;
+ }
+ [1,2].forEach(function(n){
+  el(n).addEventListener("input",function(){var x=this.value,y=x.replace(/[^0-9০-৯.]/g,"");if(x!==y)this.value=y;src=n;calc()});
+  sel(n).addEventListener("change",function(){u[n-1]=this.value;save(n===1?c.k1:c.k2,this.value);calc()});
+ });
+ P.addEventListener("click",function(e){
+  var us=e.target.closest(".dusel");if(us){usOpen(us.querySelector("select"));return}
+  if(e.target.closest(".dswap")){
+   var a=el(1).value;el(1).value=el(2).value;el(2).value=a;
+   var tu=u[0];u[0]=u[1];u[1]=tu;sel(1).value=u[0];sel(2).value=u[1];save(c.k1,u[0]);save(c.k2,u[1]);src=3-src;calc();return}
+  var r=e.target.closest("[data-"+p+"u]"),ac=e.target.closest("[data-act]");
+  if(r){var k=r.dataset[p+"u"];if(idx(k)<0)return;var o=3-src;u[o-1]=k;sel(o).value=k;save(o===1?c.k1:c.k2,k);calc();return}
+  if(ac&&out){if(ac.dataset.act===p+"copy")copyText(out).then(function(ok){toast(ok?"কপি হয়েছে":"কপি করা যায়নি")});else shareText(out)}
+ });
+ $(p+"back").addEventListener("click",function(){$("app").classList.remove(c.mode)});
+ document.addEventListener("click",function(e){if(e.target.closest("#menu [data-m="+c.m+"]"))$("app").classList.add(c.mode)});
+ var _ab=applyBn;applyBn=function(){_ab();labels();[1,2].forEach(function(n){var e=el(n);if(e.value!=="")e.value=conv(toEn(e.value))});calc()};
+ labels();
+ return{calc:calc,labels:labels};
 }
-$("lv").addEventListener("input",function(){var x=this.value,y=x.replace(/[^0-9০-৯.]/g,"");if(x!==y)this.value=y;lCalc()});
-$("lu").addEventListener("change",function(){lUnit=this.value;save("calc_lunit",lUnit);lCalc()});
-$("lt").addEventListener("click",function(e){
- var r=e.target.closest("[data-lu]"),ac=e.target.closest("[data-act]");
- if(r){var k=r.dataset.lu,i=lIdx(k);if(i<0||k===lUnit)return;var x=lG/LU[i][2];if(!(x<=1e12))return;
-  var t=plain(parseFloat(x.toPrecision(12)));if(t===null)return;
-  lUnit=k;$("lu").value=k;save("calc_lunit",k);$("lv").value=conv(t);lCalc();return}
- if(ac&&lOut){if(ac.dataset.act==="lcopy")copyText(lOut).then(function(ok){toast(ok?"কপি হয়েছে":"কপি করা যায়নি")});else shareText(lOut)}
-});
-$("lback").addEventListener("click",function(){$("app").classList.remove("ltmode")});
-document.addEventListener("click",function(e){if(e.target.closest("#menu [data-m=len]"))$("app").classList.add("ltmode")});
-var _abL=applyBn;applyBn=function(){_abL();lLabels();var el=$("lv");if(el.value!=="")el.value=conv(toEn(el.value));lCalc()};
-lLabels();
-
-/* ===== তরল রূপান্তর ===== */
-var VLU=[["ml","মিলিলিটার",0.001],["tsp","চা চামচ",0.00492892159375],["tbsp","টেবিল চামচ",0.01478676478125],["cup","কাপ (US)",0.2365882365],["l","লিটার",1],["galus","গ্যালন (US)",3.785411784],["galuk","গ্যালন (UK)",4.54609],["m3","ঘনমিটার",1000]],vlUnit="l",vlG=0,vlOut="";
-function vlIdx(k){for(var i=0;i<VLU.length;i++)if(VLU[i][0]===k)return i;return -1}
-(function(){var sv=load("calc_vlunit");if(sv&&vlIdx(sv)>=0)vlUnit=sv})();
-(function(){var p=document.createElement("div");p.className="vlpanel";p.id="vlt";
- var opts=VLU.map(function(u){return '<option value="'+u[0]+'">'+u[1]+'</option>'}).join("");
- p.innerHTML='<div class="ahead"><button class="aback" id="vlback" aria-label="ক্যালকুলেটর"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="atitle">তরল রূপান্তর</div></div>'+
- '<div class="af"><span>পরিমাণ লিখুন ও ইউনিট বাছুন</span><div class="ain"><input id="vlv" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><select class="wsel" id="vlu">'+opts+'</select></div></div>'+
- '<div class="terr" id="vlerr"></div><div class="ares vlres" id="vlres" hidden></div><div class="tnote" id="vlnote"></div>';
- $("app").appendChild(p);$("vlu").value=vlUnit})();
-function vlNum(s){s=toEn(s).replace(/,/g,"").trim();if(s===""||s===".")return null;if(!/^\d*\.?\d*$/.test(s))return NaN;return parseFloat(s)}
-function vlFmt(x){if(x>=1e15)return fmtVal(x);var t=plain(parseFloat(x.toPrecision(8)));return t===null?fmtVal(x):fmtNum(t)}
-function vlLabels(){$("vlnote").textContent=conv("1 লিটার = 1000 মিলিলিটার  ·  1 ঘনমিটার = 1000 লিটার\n1 গ্যালন (US) = 3.785 লিটার  ·  1 গ্যালন (UK) = 4.546 লিটার\n1 কাপ (US) = 236.59 মিলি  ·  1 টেবিল চামচ = 3 চা চামচ")}
-function vlCalc(){
- var v=vlNum($("vlv").value),err=$("vlerr"),box=$("vlres");err.textContent="";box.hidden=true;vlOut="";
- if(v===null)return;
- if(isNaN(v)){err.textContent="সঠিক সংখ্যা লিখুন";return}
- if(v>1e12){err.textContent="সংখ্যাটি অনেক বড়";return}
- var si=vlIdx(vlUnit);vlG=v*VLU[si][2];
- var h="",L=[conv(vlFmt(v))+" "+VLU[si][1]+" ="];
- VLU.forEach(function(u){var t=conv(vlFmt(vlG/u[2]));if(u[0]!==vlUnit)L.push(t+" "+u[1]);
-  h+='<div class="wrow'+(u[0]===vlUnit?" on":"")+'" data-vlu="'+u[0]+'"><span>'+u[1]+'</span><span>'+t+'</span></div>'});
- vlOut=L.join("\n");
- box.innerHTML=h+'<div class="aact"><button data-act="vlcopy">কপি</button><button data-act="vlshare">শেয়ার</button></div>';box.hidden=false;
-}
-$("vlv").addEventListener("input",function(){var x=this.value,y=x.replace(/[^0-9০-৯.]/g,"");if(x!==y)this.value=y;vlCalc()});
-$("vlu").addEventListener("change",function(){vlUnit=this.value;save("calc_vlunit",vlUnit);vlCalc()});
-$("vlt").addEventListener("click",function(e){
- var r=e.target.closest("[data-vlu]"),ac=e.target.closest("[data-act]");
- if(r){var k=r.dataset.vlu,i=vlIdx(k);if(i<0||k===vlUnit)return;var x=vlG/VLU[i][2];if(!(x<=1e12))return;
-  var t=plain(parseFloat(x.toPrecision(12)));if(t===null)return;
-  vlUnit=k;$("vlu").value=k;save("calc_vlunit",k);$("vlv").value=conv(t);vlCalc();return}
- if(ac&&vlOut){if(ac.dataset.act==="vlcopy")copyText(vlOut).then(function(ok){toast(ok?"কপি হয়েছে":"কপি করা যায়নি")});else shareText(vlOut)}
-});
-$("vlback").addEventListener("click",function(){$("app").classList.remove("vlmode")});
-document.addEventListener("click",function(e){if(e.target.closest("#menu [data-m=vl]"))$("app").classList.add("vlmode")});
-var _abVL=applyBn;applyBn=function(){_abVL();vlLabels();var el=$("vlv");if(el.value!=="")el.value=conv(toEn(el.value));vlCalc()};
-vlLabels();
-
-/* ===== ডেটা রূপান্তর ===== */
-var DBU=[["bit","বিট",0.125],["B","বাইট",1],["KB","KB",1024],["MB","MB",1048576],["GB","GB",1073741824],["TB","TB",1099511627776]],dbUnit="GB",dbG=0,dbOut="",dbBase=1024;
+/* ওজন */
+var WU=[["mg","মিলিগ্রাম",0.001],["ratti","রতি",0.1215],["ana","আনা",0.729],["g","গ্রাম",1],["bhori","ভরি / তোলা",11.664],["oz","আউন্স",28.349523125],["chhatak","ছটাক",58.32],["poa","পোয়া",233.28],["lb","পাউন্ড",453.59237],["ser","সের",933.12],["kg","কেজি",1000],["mon","মণ",37324.8],["quintal","কুইন্টাল",100000],["ton","মেট্রিক টন",1000000]];
+mkConv({p:"w",id:"wt",cls:"wtpanel",mode:"wtmode",m:"wt",title:"ওজন রূপান্তর",hint:"যেকোনো ঘরে ওজন লিখুন ও ইউনিট বাছুন",U:WU,d1:"kg",d2:"ser",k1:"calc_wunit",k2:"calc_wunit2",max:1e12,prec:8,
+ note:function(){return "1 ভরি = 1 তোলা = 11.664 গ্রাম = 16 আনা  ·  1 আনা = 6 রতি\n1 সের = 80 ভরি = 933.12 গ্রাম = 4 পোয়া = 16 ছটাক  ·  1 মণ = 40 সের"}});
+/* দৈর্ঘ্য */
+var LU=[["mm","মিলিমিটার",0.001],["cm","সেন্টিমিটার",0.01],["in","ইঞ্চি",0.0254],["giri","গিরা",0.05715],["ft","ফুট",0.3048],["hat","হাত",0.4572],["gaj","গজ",0.9144],["m","মিটার",1],["rashi","রশি",5.0292],["km","কিলোমিটার",1000],["mi","মাইল",1609.344]];
+mkConv({p:"l",id:"lt",cls:"ltpanel",mode:"ltmode",m:"len",title:"দৈর্ঘ্য রূপান্তর",hint:"যেকোনো ঘরে দৈর্ঘ্য লিখুন ও ইউনিট বাছুন",U:LU,d1:"m",d2:"ft",k1:"calc_lunit",k2:"calc_lunit2",max:1e12,prec:8,
+ note:function(){return "1 গজ = 36 ইঞ্চি = 2 হাত = 16 গিরা\n1 হাত = 18 ইঞ্চি = 8 গিরা  ·  1 গিরা = 2.25 ইঞ্চি\n1 রশি = 16.5 ফুট  ·  1 ফুট = 12 ইঞ্চি"}});
+/* তরল */
+var VLU=[["ml","মিলিলিটার",0.001],["tsp","চা চামচ",0.00492892159375],["tbsp","টেবিল চামচ",0.01478676478125],["cup","কাপ (US)",0.2365882365],["l","লিটার",1],["galus","গ্যালন (US)",3.785411784],["galuk","গ্যালন (UK)",4.54609],["m3","ঘনমিটার",1000]];
+mkConv({p:"vl",id:"vlt",cls:"vlpanel",mode:"vlmode",m:"vl",title:"তরল রূপান্তর",hint:"যেকোনো ঘরে পরিমাণ লিখুন ও ইউনিট বাছুন",U:VLU,d1:"l",d2:"ml",k1:"calc_vlunit",k2:"calc_vlunit2",max:1e12,prec:8,
+ note:function(){return "1 লিটার = 1000 মিলিলিটার  ·  1 ঘনমিটার = 1000 লিটার\n1 গ্যালন (US) = 3.785 লিটার  ·  1 গ্যালন (UK) = 4.546 লিটার\n1 কাপ (US) = 236.59 মিলি  ·  1 টেবিল চামচ = 3 চা চামচ"}});
+/* ডেটা */
+var DBU=[["bit","বিট",0.125],["B","বাইট",1],["KB","KB",1024],["MB","MB",1048576],["GB","GB",1073741824],["TB","TB",1099511627776]],dbBase=1024;
 function dbApply(){for(var i=2;i<6;i++)DBU[i][2]=Math.pow(dbBase,i-1)}
 (function(){var b=load("calc_dbbase");if(b==="1000")dbBase=1000;dbApply()})();
-function dbIdx(k){for(var i=0;i<DBU.length;i++)if(DBU[i][0]===k)return i;return -1}
-(function(){var sv=load("calc_dbunit");if(sv&&dbIdx(sv)>=0)dbUnit=sv})();
-(function(){var p=document.createElement("div");p.className="dbpanel";p.id="dbt";
- var opts=DBU.map(function(u){return '<option value="'+u[0]+'">'+u[1]+'</option>'}).join("");
- p.innerHTML='<div class="ahead"><button class="aback" id="dbback" aria-label="ক্যালকুলেটর"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="atitle">ডেটা রূপান্তর</div></div>'+
- '<div class="af"><span>পরিমাণ লিখুন ও ইউনিট বাছুন</span><div class="ain"><input id="dbv" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><select class="wsel" id="dbu">'+opts+'</select></div></div>'+
- '<div class="dbbase" id="dbbase"><button data-b="1024"></button><button data-b="1000"></button></div><div class="terr" id="dberr"></div><div class="ares dbres" id="dbres" hidden></div><div class="tnote" id="dbnote"></div>';
- $("app").appendChild(p);$("dbu").value=dbUnit})();
-function dbNum(s){s=toEn(s).replace(/,/g,"").trim();if(s===""||s===".")return null;if(!/^\d*\.?\d*$/.test(s))return NaN;return parseFloat(s)}
-function dbFmt(x){if(x>=1e15)return fmtVal(x);var t=plain(parseFloat(x.toPrecision(12)));return t===null?fmtVal(x):fmtNum(t)}
-function dbLabels(){var cs=$("dbbase").children;cs[0].textContent=conv("1024 (কম্পিউটার)");cs[1].textContent=conv("1000 (স্টোরেজ কোম্পানি)");for(var i=0;i<2;i++)cs[i].classList.toggle("on",cs[i].dataset.b==String(dbBase));$("dbnote").textContent=conv("1 বাইট = 8 বিট  ·  1 KB = "+dbBase+" বাইট\n1 MB = "+dbBase+" KB  ·  1 GB = "+dbBase+" MB  ·  1 TB = "+dbBase+" GB")}
-function dbCalc(){
- var v=dbNum($("dbv").value),err=$("dberr"),box=$("dbres");err.textContent="";box.hidden=true;dbOut="";
- if(v===null)return;
- if(isNaN(v)){err.textContent="সঠিক সংখ্যা লিখুন";return}
- if(v>1e15){err.textContent="সংখ্যাটি অনেক বড়";return}
- var si=dbIdx(dbUnit);dbG=v*DBU[si][2];
- var h="",L=[conv(dbFmt(v))+" "+DBU[si][1]+" ="];
- DBU.forEach(function(u){var t=conv(dbFmt(dbG/u[2]));if(u[0]!==dbUnit)L.push(t+" "+u[1]);
-  h+='<div class="wrow'+(u[0]===dbUnit?" on":"")+'" data-dbu="'+u[0]+'"><span>'+u[1]+'</span><span>'+t+'</span></div>'});
- dbOut=L.join("\n");
- box.innerHTML=h+'<div class="aact"><button data-act="dbcopy">কপি</button><button data-act="dbshare">শেয়ার</button></div>';box.hidden=false;
-}
-$("dbv").addEventListener("input",function(){var x=this.value,y=x.replace(/[^0-9০-৯.]/g,"");if(x!==y)this.value=y;dbCalc()});
-$("dbu").addEventListener("change",function(){dbUnit=this.value;save("calc_dbunit",dbUnit);dbCalc()});
-$("dbt").addEventListener("click",function(e){
- var r=e.target.closest("[data-dbu]"),ac=e.target.closest("[data-act]");
- if(r){var k=r.dataset.dbu,i=dbIdx(k);if(i<0||k===dbUnit)return;var x=dbG/DBU[i][2];if(!(x<=1e15))return;
-  var t=plain(parseFloat(x.toPrecision(12)));if(t===null)return;
-  dbUnit=k;$("dbu").value=k;save("calc_dbunit",k);$("dbv").value=conv(t);dbCalc();return}
- if(ac&&dbOut){if(ac.dataset.act==="dbcopy")copyText(dbOut).then(function(ok){toast(ok?"কপি হয়েছে":"কপি করা যায়নি")});else shareText(dbOut)}
-});
-$("dbback").addEventListener("click",function(){$("app").classList.remove("dbmode")});
-document.addEventListener("click",function(e){if(e.target.closest("#menu [data-m=db]"))$("app").classList.add("dbmode")});
-var _abDB=applyBn;applyBn=function(){_abDB();dbLabels();var el=$("dbv");if(el.value!=="")el.value=conv(toEn(el.value));dbCalc()};
-$("dbbase").addEventListener("click",function(e){var b=e.target.closest("[data-b]");if(!b)return;dbBase=+b.dataset.b;save("calc_dbbase",String(dbBase));dbApply();dbLabels();dbCalc()});
-dbLabels();
-
+var DBC=mkConv({p:"db",id:"dbt",cls:"dbpanel",mode:"dbmode",m:"db",title:"ডেটা রূপান্তর",hint:"যেকোনো ঘরে পরিমাণ লিখুন ও ইউনিট বাছুন",U:DBU,d1:"GB",d2:"MB",k1:"calc_dbunit",k2:"calc_dbunit2",max:1e15,prec:12,
+ extra:'<div class="dbbase" id="dbbase"><button data-b="1024"></button><button data-b="1000"></button></div>',
+ note:function(){var cs=$("dbbase").children;cs[0].textContent=conv("1024 (কম্পিউটার)");cs[1].textContent=conv("1000 (স্টোরেজ কোম্পানি)");for(var i=0;i<2;i++)cs[i].classList.toggle("on",cs[i].dataset.b==String(dbBase));return "1 বাইট = 8 বিট  ·  1 KB = "+dbBase+" বাইট\n1 MB = "+dbBase+" KB  ·  1 GB = "+dbBase+" MB  ·  1 TB = "+dbBase+" GB"}});
+$("dbbase").addEventListener("click",function(e){var b=e.target.closest("[data-b]");if(!b)return;dbBase=+b.dataset.b;save("calc_dbbase",String(dbBase));dbApply();DBC.labels();DBC.calc()});
 
 /* ===== কাঠের CFT হিসাব ===== */
 var CFK="calc_cft",cf={tab:"c",cu:"ft",ru:"ft",c:[{l:"",w:"",t:"",n:"",p:""}],r:[{l:"",g:"",n:"",p:""}],cr:"",rr:"",bad:""},cfOut="",cfHE="",cfHR="",cfRst=0,cfRstT=null;
@@ -1895,6 +1826,7 @@ $("about").addEventListener("click",function(e){if(e.target.id==="about"||e.targ
 /* ===== অ্যান্ড্রয়েড ব্যাক বাটন ===== */
 function goBackOne(){
  var el;
+ if(usIsOpen()){usClose();return true}
  if($("cfm")&&!$("cfm").hidden){$("cfm").hidden=true;return true}
  if(!(el=$("pop")).hidden){el.hidden=true;return true}
  if($("emenu")&&!$("emenu").hidden){$("emenu").hidden=true;return true}
