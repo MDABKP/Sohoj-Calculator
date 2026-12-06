@@ -799,6 +799,8 @@ html[data-theme=light] .hist .hm .t,html[data-theme=light] .hist .hgl,html[data-
 .hdt .hdl{opacity:0;transition:opacity calc(.2s*var(--mk,1)) ease} .hdt.hv .hdl{opacity:1}
 /* হেডার: ছোট সব/বাতিল, ঘড়ির পরে বেশি ফাঁক, দিনের লেবেল ৪px উপরে */
 .hhd .hsb{height:28px;padding:0 9px;font-size:13px;border-radius:9px} .hhd .hico{margin-right:6px} .hhd .hdt{margin-top:2px}
+/* হেডার ৭০px: ঘড়ি ও "আজ" লেবেল উপরে */
+.hhd{height:70px;padding:4px 2px 0} .hhd .hrow{height:36px} .hhd .hdt{height:22px;line-height:22px;margin-top:2px}
 </style>
 </head>
 <body>
@@ -1910,7 +1912,7 @@ function histFade(){var h=$("hist");if(!h||h.hidden)return;
  h.style.setProperty("--ba",st<mx-2?0:1);chipUpd()}
 function chipUpd(){var h=document.getElementById("hist"),d=h&&h.querySelector(".hdt"),hd=h&&h.querySelector(".hhd");if(!d||!hd)return;
  var bt=hd.getBoundingClientRect().bottom,gs=h.querySelectorAll(".hgrp"),t="",gid=null;
- for(var i=0;i<gs.length;i++){if(gs[i].getBoundingClientRect().bottom>bt+40){var g=gs[i].querySelector(".hgl");if(g&&g.getBoundingClientRect().bottom<bt-2){t=g.dataset.l||"";gid=g.dataset.g}break}}
+ for(var i=0;i<gs.length;i++){if(gs[i].getBoundingClientRect().bottom>bt+18){var g=gs[i].querySelector(".hgl");if(g&&g.getBoundingClientRect().bottom<bt+14){t=g.dataset.l||"";gid=g.dataset.g}break}}
  var l=d.querySelector(".hdl");if(l&&t)l.textContent=conv(t);d.classList.toggle("hv",!!t);
  if(t&&gid!==null){d.dataset.g=gid;if(selMode){var st=grpSt(gid);d.classList.toggle("sel",st.sel);d.classList.toggle("part",st.part)}}else{delete d.dataset.g;d.classList.remove("sel","part")}}
 function hdrAuto(){histFade()}
