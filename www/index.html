@@ -801,6 +801,11 @@ html[data-theme=light] .hist .hm .t,html[data-theme=light] .hist .hgl,html[data-
 .hhd .hsb{height:28px;padding:0 9px;font-size:13px;border-radius:9px} .hhd .hico{margin-right:6px} .hhd .hdt{margin-top:2px}
 /* হেডার ৭০px: ঘড়ি ও "আজ" লেবেল উপরে */
 .hhd{height:70px;padding:4px 2px 0} .hhd .hrow{height:36px} .hhd .hdt{height:22px;line-height:22px;margin-top:2px}
+/* ইউনিট বাছার তালিকা: বাছাই বোঝা, ধীরে-শুরু করা নামা, ঘরের ইঙ্গিত */
+.usw:not(.on) .ush{transition:transform calc(.26s*var(--mk,1)) cubic-bezier(.3,0,.9,.6)} .usw:not(.on) .usc{transition-duration:calc(.26s*var(--mk,1))}
+.dusel{transition:box-shadow .25s} .dbox.uf{box-shadow:inset 0 0 0 1.5px var(--acc)} .dt .dw.uf select{box-shadow:inset 0 0 0 1.5px var(--acc)}
+/* সোয়াইপে নিচ/উপরের কিনারায় লাল উঁকি দেওয়া বন্ধ */
+.hsw .sdel{top:1px;bottom:1px;border-radius:13px}
 </style>
 </head>
 <body>
@@ -1206,20 +1211,24 @@ tLabels();
 /* ===== রূপান্তর (ওজন, দৈর্ঘ্য, তরল, ডেটা): দুই ঘরেই সংখ্যা ও ইউনিট ===== */
 /* ইউনিট বাছার তালিকা: নিচ থেকে উঠে আসা, চারকোণা গোল */
 var usW=document.createElement("div");usW.className="usw";usW.hidden=true;usW.innerHTML='<div class="usc"></div><div class="ush"></div>';document.body.appendChild(usW);
-var usS=null;
+var usS=null,usT=0,usBusy=0;
 function usIsOpen(){return !usW.hidden&&usW.classList.contains("on")}
 function usOpen(sel){
- if(!sel)return;usS=sel;var sh=usW.querySelector(".ush"),h="",cl=sel.classList,ttl=cl.contains("dd")?"দিন বাছুন":cl.contains("mm")?"মাস বাছুন":cl.contains("yy")?"সাল বাছুন":"ইউনিট বাছুন";
+ if(!sel)return;clearTimeout(usT);usBusy=0;usS=sel;var sh=usW.querySelector(".ush"),h="",cl=sel.classList,ttl=cl.contains("dd")?"দিন বাছুন":cl.contains("mm")?"মাস বাছুন":cl.contains("yy")?"সাল বাছুন":"ইউনিট বাছুন";
  for(var i=0;i<sel.options.length;i++){var o=sel.options[i],on=o.value===sel.value;
   h+='<button type="button" class="uit'+(on?" on":"")+(o.value===""?" em":"")+'" role="option" data-v="'+o.value+'"><span>'+o.text+'</span><span class="uck">'+(on?"✓":"")+'</span></button>'}
  sh.innerHTML='<div class="uh">'+ttl+'</div><div class="uhl"></div><div class="ul" role="listbox">'+h+'</div>';usW.hidden=false;
  var ul=sh.querySelector(".ul"),cur=ul.querySelector(".uit.on");if((!cur||cur.classList.contains("em"))&&cl.contains("yy"))cur=ul.querySelector('.uit[data-v="'+new Date().getFullYear()+'"]');ul.scrollTop=cur?Math.max(0,cur.offsetTop-(ul.clientHeight-cur.offsetHeight)/2):0;
  void sh.offsetHeight;usW.classList.add("on");
 }
-function usClose(){usW.classList.remove("on");setTimeout(function(){if(!usW.classList.contains("on"))usW.hidden=true},320)}
+function usClose(){clearTimeout(usT);usBusy=0;usW.classList.remove("on");setTimeout(function(){if(!usW.classList.contains("on"))usW.hidden=true},310)}
 usW.addEventListener("click",function(e){
+ if(usBusy)return;
  var b=e.target.closest(".uit");
- if(b){var v=b.dataset.v;if(usS&&usS.value!==v){usS.value=v;usS.dispatchEvent(new Event("change",{bubbles:true}))}usClose();return}
+ if(b){var v=b.dataset.v,w=usS&&usS.closest(".dbox,.dw"),mk=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--mk"));if(isNaN(mk))mk=1;mk=Math.min(mk,1);
+  [].forEach.call(usW.querySelectorAll(".uit"),function(x){var on=x===b;x.classList.toggle("on",on);x.querySelector(".uck").textContent=on?"✓":""});
+  if(usS&&usS.value!==v){usS.value=v;usS.dispatchEvent(new Event("change",{bubbles:true}))}
+  usBusy=1;usT=setTimeout(function(){usClose();if(w)setTimeout(function(){w.classList.add("uf");setTimeout(function(){w.classList.remove("uf")},800)},200*mk)},240*mk);return}
  if(!e.target.closest(".ush"))usClose();
 });
 document.addEventListener("click",function(e){var w=e.target.closest(".dt .dw");if(w)usOpen(w.querySelector("select"))});
