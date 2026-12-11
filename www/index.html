@@ -679,8 +679,8 @@ button.hico:active{filter:brightness(.88);transform:scale(.94)}
 .cllang:active{opacity:.7}
 .mdlist{scrollbar-width:none}
 .mdlist::-webkit-scrollbar{display:none}
-.mdsb{position:absolute;right:5px;width:3px;border-radius:3px;background:var(--txt);opacity:0;pointer-events:none;transition:opacity .35s ease;z-index:2;will-change:transform,opacity}
-.mdsb.show{opacity:.38;transition-duration:.08s}
+.mdsb{position:absolute;right:8px;width:2px;border-radius:3px;background:var(--txt);opacity:0;pointer-events:none;transition:opacity .35s ease;z-index:2;will-change:transform,opacity}
+.mdsb.show{opacity:.24;transition-duration:.08s}
 .mdlist.fb{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 12px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 12px),transparent)}
 .mdlist.ft{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 12px);mask-image:linear-gradient(to bottom,transparent 0,#000 12px)}
 .mdlist.fb.ft{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 12px,#000 calc(100% - 12px),transparent);mask-image:linear-gradient(to bottom,transparent 0,#000 12px,#000 calc(100% - 12px),transparent)}
@@ -2119,7 +2119,7 @@ function mdFade(){var l=document.querySelector("#menu .mdlist");if(!l)return;
 (function(){var l=document.querySelector("#menu .mdlist"),m=$("menu");if(!l||!m)return;
  var b=document.createElement("div");b.className="mdsb";m.appendChild(b);var tm=0;
  function pos(){var sh=l.scrollHeight,ch=l.clientHeight;if(sh<=ch+1){b.classList.remove("show");return false}
-  var pad=8,tr=ch-pad*2,h=Math.max(28,tr*ch/sh),y=(l.scrollTop/(sh-ch))*(tr-h);
+  var pad=22,tr=ch-pad*2,h=Math.max(28,tr*ch/sh),y=(l.scrollTop/(sh-ch))*(tr-h);
   b.style.top=(l.offsetTop+pad)+"px";b.style.height=h+"px";b.style.transform="translateY("+y+"px)";return true}
  l.addEventListener("scroll",function(){if(!pos())return;b.classList.add("show");clearTimeout(tm);tm=setTimeout(function(){b.classList.remove("show")},700)},{passive:true});
  new MutationObserver(function(){b.classList.remove("show")}).observe(m,{attributes:true,attributeFilter:["hidden"]})})();
