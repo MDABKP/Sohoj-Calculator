@@ -580,8 +580,9 @@ html[data-theme=light] .af input[type=time]{color-scheme:light}
 /* v22: হিস্ট্রিতে দুই লাইনের ফলাফল */
 .hr.hx{font-size:20px;font-weight:600}
 .pnwrap{position:relative;height:0;flex:none}
-.pnote{display:none;position:absolute;left:0;right:0;top:-2px;text-align:right;white-space:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;font-size:13px;line-height:16px;color:var(--dim)}
+.pnote{--fl:0px;--fr:0px;display:none;position:absolute;left:4px;right:4px;top:-4px;text-align:right;white-space:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;font-size:13px;line-height:16px;color:var(--dim)}
 .pnote::-webkit-scrollbar{display:none}
+.pnote{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%)}
 .pnote.on{display:block;animation:pnin .25s ease both}
 .pnl{margin-right:2px;opacity:.85}
 @keyframes pnin{from{opacity:0}to{opacity:.9}}
@@ -933,7 +934,9 @@ function render(){
 }
 function fitEl(el,max,min){var size=max;el.style.fontSize=size+"px";
   while(el.scrollWidth>el.clientWidth&&size>min){size-=1;el.style.fontSize=size+"px"}}
-function fit(){var m=document.getElementById("main");fitEl(m,histOpen?56:76,36);m.scrollLeft=m.scrollWidth;var s=document.getElementById("sub");s.scrollLeft=s.scrollWidth;var pn=document.getElementById("pnote");if(pn&&pn.classList.contains("on")){pn.style.fontSize="";var z=13;while(pn.scrollWidth>pn.clientWidth+1&&z>11){z-=.5;pn.style.fontSize=z+"px"}pn.scrollLeft=pn.scrollWidth}}
+function fit(){var m=document.getElementById("main");fitEl(m,histOpen?56:76,36);m.scrollLeft=m.scrollWidth;var s=document.getElementById("sub");s.scrollLeft=s.scrollWidth;var pn=document.getElementById("pnote");if(pn&&pn.classList.contains("on")){pn.style.fontSize="";var z=13;while(pn.scrollWidth>pn.clientWidth+1&&z>11){z-=.5;pn.style.fontSize=z+"px"}pn.scrollLeft=pn.scrollWidth;noteEdges(pn)}}
+function noteEdges(pn){var o=pn.scrollWidth>pn.clientWidth+1,mx=pn.scrollWidth-pn.clientWidth;pn.style.setProperty("--fl",o&&pn.scrollLeft>1?"12px":"0px");pn.style.setProperty("--fr",o&&pn.scrollLeft<mx-1?"12px":"0px")}
+document.getElementById("pnote").addEventListener("scroll",function(){noteEdges(this)},{passive:true})
 function riseMain(){var m=document.getElementById("main");m.classList.remove("rise","rise2");void m.offsetWidth;m.classList.add("rise")}
 function riseBack(){var m=document.getElementById("main");m.classList.remove("rise","rise2");void m.offsetWidth;m.classList.add("rise2")}
 function press(k){
