@@ -579,6 +579,14 @@ html[data-theme=light] .af input[type=time]{color-scheme:light}
 
 /* v22: হিস্ট্রিতে দুই লাইনের ফলাফল */
 .hr.hx{font-size:20px;font-weight:600}
+.pnwrap{position:relative;height:0;flex:none}
+.pnote{display:none;position:absolute;left:0;right:0;top:-2px;text-align:right;white-space:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;font-size:13px;line-height:16px;color:var(--dim)}
+.pnote::-webkit-scrollbar{display:none}
+.pnote.on{display:block;animation:pnin .25s ease both}
+.pnl{margin-right:2px;opacity:.85}
+@keyframes pnin{from{opacity:0}to{opacity:.9}}
+.disp.open .pnwrap{display:none}
+.ent .hn{text-align:right;font-size:13px;font-weight:500;line-height:1.3;color:var(--dim);margin-top:2px;word-break:break-word}
 
 /* v22b: কাঠের ট্যাব */
 .cftabs button small{display:block;font-size:12px;opacity:.85;min-height:15px}
@@ -850,6 +858,7 @@ html[lang=en] #tm .cfg label .lt{font-size:min(14px,3.4vw);font-size:clamp(11px,
     <div class="hist" id="hist" hidden></div>
     <div class="sub" id="sub"></div>
     <div class="main" id="main">0</div>
+    <div class="pnwrap"><div class="pnote" id="pnote"></div></div>
   </div>
   <div class="pad" id="pad">
     <button class="m" data-k="mc">mc</button><button class="m" data-k="m+">m+</button><button class="m" data-k="m-">m-</button><button class="m" data-k="mr">mr</button>
@@ -878,9 +887,24 @@ function plain(n){var s=String(n);if(!/e/i.test(s))return s;var m=s.match(/^(-?)
   if(m[4]==="-")return sg+"0."+"0".repeat(ex-1)+d;
   if(ex>308)return null;return sg+d+"0".repeat(Math.max(0,ex-(d.length-1)))}
 function fmtVal(n){if(!isFinite(n))return "ত্রুটি";var a=Math.abs(n);if(a>=1e15){return n.toExponential(14).replace(/\.?0+e/,"e").replace("e+","e").replace("-","−")}var s=plain(parseFloat(n.toPrecision(15)));return fmtNum(s).replace("-","−")}
+function grpStart(t,i){var d=0;for(var k=i-1;k>=0;k--){var c=t.charAt(k);if(c===")")d++;else if(c==="("){if(d===0)return k+1;d--}}return 0}
+var pnote="",pnoteRes="";
+function pctNote(e,val){
+  var rx=/(?<=[\d)])([+−])(\d+\.?\d*|\.\d+)%/;if(!rx.test(e))return "";
+  var d=e,g=0,pm;
+  while((pm=rx.exec(d))&&g++<30){
+    var st=grpStart(d,pm.index),L=d.slice(st,pm.index),lv=evalExpr(L);
+    if(lv===null||!isFinite(lv))return "";
+    var amt=parseFloat((lv*parseFloat(pm[2])/100).toPrecision(12)),op=pm[1];
+    if(amt<0){amt=-amt;op=op==="+"?"−":"+"}
+    var as=plain(amt);if(as===null)return "";
+    var rest=d.slice(pm.index+pm[0].length),seg=L+op+as;
+    d=d.slice(0,st)+(/^[×÷]/.test(rest)?"("+seg+")":seg)+rest}
+  var v2=evalExpr(d);if(v2===null||!isFinite(v2)||Math.abs(v2-val)>Math.abs(val)*1e-9+1e-12)return "";
+  return d}
 function evalExpr(e){
   var t=e.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-");
-  var pm;while((pm=/(?<=[\d)])([+\-])(\d+\.?\d*|\.\d+)%/.exec(t))){var L=t.slice(0,pm.index);t="("+L+pm[1]+"(("+L+")*"+pm[2]+"/100))"+t.slice(pm.index+pm[0].length)}
+  var pm;while((pm=/(?<=[\d)])([+\-])(\d+\.?\d*|\.\d+)%/.exec(t))){var st=grpStart(t,pm.index),L=t.slice(st,pm.index);t=t.slice(0,st)+"("+L+pm[1]+"(("+L+")*"+pm[2]+"/100))"+t.slice(pm.index+pm[0].length)}
   t=t.replace(/(\d+\.?\d*|\.\d+|\))%/g,"($1/100)");
   t=t.replace(/(^|[^\d.])0+(?=\d)/g,"$1");
   t=t.replace(/[+\-*\/.(]+$/,"");
@@ -900,14 +924,20 @@ function render(){
     else if(/^\d*\.?\d*$/.test(expr)){main.textContent=fmtNum(expr)}
     else{var v=evalExpr(expr);main.textContent=v===null?"0":fmtVal(v)}
   }
+  var pn=document.getElementById("pnote");
+  if(done&&!isErr&&pnote&&expr===pnoteRes){var pk=pnote+"="+expr,was=pn.classList.contains("on")&&pn.dataset.k===pk;
+    pn.innerHTML='<span class="pnl">নোট:</span> '+fmtExpr(pnote)+' = '+fmtVal(parseFloat(expr.replace("−","-")));pn.dataset.k=pk;
+    if(!was){pn.classList.remove("on");void pn.offsetWidth;pn.classList.add("on")}setTimeout(fit,40)}
+  else if(pn.classList.contains("on")){pn.classList.remove("on");pn.innerHTML="";pn.dataset.k=""}
   fit();
 }
 function fitEl(el,max,min){var size=max;el.style.fontSize=size+"px";
   while(el.scrollWidth>el.clientWidth&&size>min){size-=1;el.style.fontSize=size+"px"}}
-function fit(){var m=document.getElementById("main");fitEl(m,histOpen?56:76,36);m.scrollLeft=m.scrollWidth;var s=document.getElementById("sub");s.scrollLeft=s.scrollWidth}
+function fit(){var m=document.getElementById("main");fitEl(m,histOpen?56:76,36);m.scrollLeft=m.scrollWidth;var s=document.getElementById("sub");s.scrollLeft=s.scrollWidth;var pn=document.getElementById("pnote");if(pn&&pn.classList.contains("on")){pn.style.fontSize="";var z=13;while(pn.scrollWidth>pn.clientWidth+1&&z>11){z-=.5;pn.style.fontSize=z+"px"}pn.scrollLeft=pn.scrollWidth}}
 function riseMain(){var m=document.getElementById("main");m.classList.remove("rise","rise2");void m.offsetWidth;m.classList.add("rise")}
 function riseBack(){var m=document.getElementById("main");m.classList.remove("rise","rise2");void m.offsetWidth;m.classList.add("rise2")}
 function press(k){
+  pnote="";
   var isOp=/^[+×÷−]$/.test(k);
   if(isErr){isErr=false;expr="";lastExpr="";done=false}
   if(done&&k==="="){if(S.rpe!==false)riseMain();return}
@@ -923,7 +953,7 @@ function press(k){
   else if(k==="%"){if(/\d$/.test(expr))expr+="%"}
   else if(k==="C"){expr="";lastExpr="";isErr=false}
   else if(k==="back"){expr=expr.slice(0,-1);if(S.rpb!==false)riseBack()}
-  else if(k==="="){var v=evalExpr(expr);if(v!==null&&/[+×÷−%]/.test(expr.replace(/^−/,""))){lastExpr=expr;var ps=isFinite(v)?plain(parseFloat(v.toPrecision(15))):null;if(ps===null){expr="";isErr=true;done=true}else{expr=ps.replace("-","−");done=true;addHist(lastExpr,expr);riseMain()}}else if(S.rpe!==false)riseMain()}
+  else if(k==="="){var v=evalExpr(expr);if(v!==null&&/[+×÷−%]/.test(expr.replace(/^−/,""))){lastExpr=expr;var ps=isFinite(v)?plain(parseFloat(v.toPrecision(15))):null;if(ps===null){expr="";isErr=true;done=true}else{var _pn=pctNote(lastExpr,v);expr=ps.replace("-","−");done=true;pnote=_pn;pnoteRes=expr;addHist(lastExpr,expr,null,null,_pn);riseMain()}}else if(S.rpe!==false)riseMain()}
   else if(k==="mc"){memory=0;save("calc_mem",0)}
   else if(k==="m+"||k==="m-"){
     var _v=expr===""?null:evalExpr(expr);
@@ -931,10 +961,10 @@ function press(k){
       var _m=k==="m+"?memory+_v:memory-_v;
       if(isFinite(_m)){
         memory=parseFloat(_m.toPrecision(15));save("calc_mem",memory);
-        if(!done){var _ps=plain(parseFloat(_v.toPrecision(15)));
+        if(!done){var _ps=plain(parseFloat(_v.toPrecision(15))),_pn="";
           if(_ps!==null){
-            if(/[+×÷−%]/.test(expr.replace(/^−/,""))){lastExpr=expr;addHist(lastExpr,_ps.replace("-","−"))}else lastExpr="";
-            expr=_ps.replace("-","−");done=true;riseMain()}}
+            if(/[+×÷−%]/.test(expr.replace(/^−/,""))){lastExpr=expr;_pn=pctNote(expr,_v);addHist(lastExpr,_ps.replace("-","−"),null,null,_pn)}else lastExpr="";
+            expr=_ps.replace("-","−");done=true;pnote=_pn;pnoteRes=expr;riseMain()}}
       }
     }
   }
@@ -945,7 +975,7 @@ try{hist=JSON.parse(load("calc_hist")||"[]")}catch(e){hist=[]}
 if(!Array.isArray(hist))hist=[];
 var CLOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>';
 function hEsc(v){return String(v).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
-function addHist(e,r,x,u){var o={e:e,r:r,t:Date.now()};if(x)o.x=String(x).slice(0,80);if(u)o.u=String(u).slice(0,20);hist.push(o);if(hist.length>200)hist.shift();save("calc_hist",JSON.stringify(hist));if(histOpen)renderHist()}
+function addHist(e,r,x,u,n){var o={e:e,r:r,t:Date.now()};if(n)o.n=String(n).slice(0,160);if(x)o.x=String(x).slice(0,80);if(u)o.u=String(u).slice(0,20);hist.push(o);if(hist.length>200)hist.shift();save("calc_hist",JSON.stringify(hist));if(histOpen)renderHist()}
 function bnClock(d){var h=d.getHours(),m=d.getMinutes();if(LANG==="en")return(h%12||12)+":"+(m<10?"0":"")+m+" "+(h<12?"AM":"PM");var p=h<4?"রাত":h<6?"ভোর":h<12?"সকাল":h<15?"দুপুর":h<18?"বিকাল":h<20?"সন্ধ্যা":"রাত";return p+" "+(h%12||12)+":"+(m<10?"0":"")+m}
 var TRASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
 function dayLabel(d){
@@ -990,7 +1020,7 @@ function renderHist(){
   hist.forEach(function(it,i){
     var d=new Date(it.t),key=d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate();
     if(key!==lastKey){if(open)s+='</div>';gi++;s+='<div class="hgrp"><div class="hgl" data-g="'+gi+'" data-l="'+hEsc(dayLabelY(d))+'">'+dayLabel(d)+(selMode?'<span class="hgk"></span>':'')+'</div>';lastKey=key;open=true}
-    s+='<div class="hsw'+(selMode?' selm'+(selSet.has(i)?' sel':''):'')+'" data-g="'+gi+'"><button class="sdel" data-del="'+i+'" aria-label="মুছুন">'+TRASH+'</button><div class="ent" data-i="'+i+'">'+(selMode?'<span class="hck"></span>':'')+'<div class="hm"><span class="t">'+bnClock(d)+'</span><span class="he">'+fmtExpr(it.e)+'</span></div>'+(it.x?'<div class="hr hx">= '+hEsc(it.x)+'</div>':'')+'<div class="hr">= '+fmtVal(parseFloat(String(it.r).replace("−","-")))+(it.u?' '+hEsc(it.u):'')+'</div></div></div>';
+    s+='<div class="hsw'+(selMode?' selm'+(selSet.has(i)?' sel':''):'')+'" data-g="'+gi+'"><button class="sdel" data-del="'+i+'" aria-label="মুছুন">'+TRASH+'</button><div class="ent" data-i="'+i+'">'+(selMode?'<span class="hck"></span>':'')+'<div class="hm"><span class="t">'+bnClock(d)+'</span><span class="he">'+fmtExpr(it.e)+'</span></div>'+(it.x?'<div class="hr hx">= '+hEsc(it.x)+'</div>':'')+'<div class="hr">= '+fmtVal(parseFloat(String(it.r).replace("−","-")))+(it.u?' '+hEsc(it.u):'')+'</div>'+(it.n?'<div class="hn"><span>নোট:</span> '+fmtExpr(it.n)+' = '+fmtVal(parseFloat(String(it.r).replace("−","-")))+'</div>':'')+'</div></div>';
   });
   if(open)s+='</div>';
   h.innerHTML=s+'</div>';h.scrollTop=h.scrollHeight;
@@ -1013,7 +1043,7 @@ document.getElementById("hist").addEventListener("click",function(e){
   if(selMode){var gl0=e.target.closest(".hgl[data-g]");if(gl0){selGroup(+gl0.dataset.g);return}var en0=e.target.closest(".ent");if(en0)selToggle(+en0.dataset.i);return}
   var dl=e.target.closest("[data-del]");if(dl){animDel(dl);return}if(swFired){swFired=false;return}if(lpFired){lpFired=false;return}var sw0=e.target.closest(".hsw");if(sw0&&sw0.dataset.open){swClose(sw0);return}var n=e.target.closest(".ent");if(!n)return;
   var it=hist[+n.dataset.i];if(!it)return;
-  lastExpr=it.e;expr=String(it.r);done=true;toggleHist();render();
+  lastExpr=it.e;expr=String(it.r);done=true;pnote="";toggleHist();render();
 });
 (function(){var pad=document.getElementById("pad");function go(e){var b=e.target.closest("button");if(b){fb(b);if(b.dataset.k==="C")swipeAway();press(b.dataset.k)}}pad.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse"&&e.button!==0)return;go(e)});pad.addEventListener("click",function(e){if(e.detail===0)go(e)})})();
 render();
@@ -1179,7 +1209,7 @@ function dtLabel(id){var v=$(id).value;if(!v)return "";var p=pd(v);return String
 ["d1","d2"].forEach(function(id){var el=$(id);Object.defineProperty(el,"value",{get:function(){return dtGet(el)},set:function(v){dtSet(el,v)},configurable:true})});
 function bnConv(el){if(!S.bn||!el)return;var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n;
  while(n=w.nextNode()){n.nodeValue=n.nodeValue.replace(/[0-9]/g,function(c){return BN[+c]})}}
-var _rn=render;render=function(){_rn();if(S.bn){bnConv($("mem"));bnConv($("sub"));bnConv($("main"))}fit()};
+var _rn=render;render=function(){_rn();if(S.bn){bnConv($("mem"));bnConv($("sub"));bnConv($("main"));bnConv($("pnote"))}fit()};
 var _rh=renderHist;renderHist=function(){_rh();bnConv($("hist"))};
 var _ac=ageCalc;ageCalc=function(){_ac();bnConv($("ares"))};
 function applyBn(){
@@ -2036,6 +2066,7 @@ EN["প্রচলিত নিয়ম: 1 মণ = 40 কেজি = 160 প�
 EN["1 কেজি = 4 পোয়া = 0.025 মণ  ·  1 পোয়া = 250 গ্রাম"]="1 kg = 4 Poa = 0.025 Mon  ·  1 Poa = 250 g";
 EN["1 সের = 933.12 গ্রাম = 16 ছটাক (1 সের ≠ 4 পোয়া)  ·  1 ছটাক = 58.32 গ্রাম"]="1 Ser = 933.12 g = 16 Chhotak (1 Ser ≠ 4 Poa)  ·  1 Chhotak = 58.32 g";
 EN["40 কেজি = 42.866941 সের (1 মণ ≠ 40 সের)"]="40 kg = 42.866941 Ser (1 Mon ≠ 40 Ser)";
+EN["নোট:"]="Note:";
 (function(){var n={};Object.keys(EN).forEach(function(k){n[toEn(k).replace(/\s+/g," ")]=EN[k]});EN=n;var c={};Object.keys(ENC).forEach(function(k){c[toEn(k).replace(/\s+/g," ")]=ENC[k]});ENC=c;
  var ks=Object.keys(ENS).sort(function(a,b){return b.length-a.length}).map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")});
  ENRX=new RegExp("(?<![\\u0980-\\u09F1\\u09F4-\\u09FF])(?:"+ks.join("|")+")(?![\\u0980-\\u09F1\\u09F4-\\u09FF])","g");
