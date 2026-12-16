@@ -891,9 +891,10 @@ function fmtVal(n){if(!isFinite(n))return "ত্রুটি";var a=Math.abs(n)
 function grpStart(t,i){var d=0;for(var k=i-1;k>=0;k--){var c=t.charAt(k);if(c===")")d++;else if(c==="("){if(d===0)return k+1;d--}}return 0}
 var pnote="",pnoteRes="";
 function pctNote(e,val){
-  var rx=/(?<=[\d)])([+−])(\d+\.?\d*|\.\d+)%/;if(!rx.test(e))return "";
+  var rx=/(?<=[\d)])([+−×÷])(\d+\.?\d*|\.\d+)%/;if(!rx.test(e))return "";
   var d=e,g=0,pm;
   while((pm=rx.exec(d))&&g++<30){
+    if(pm[1]==="×"||pm[1]==="÷"){d=d.slice(0,pm.index)+(pm[1]==="×"?"×"+pm[2]+"÷100":"×100÷"+pm[2])+d.slice(pm.index+pm[0].length);continue}
     var st=grpStart(d,pm.index),L=d.slice(st,pm.index),lv=evalExpr(L);
     if(lv===null||!isFinite(lv))return "";
     var amt=parseFloat((lv*parseFloat(pm[2])/100).toPrecision(12)),op=pm[1];
@@ -903,7 +904,35 @@ function pctNote(e,val){
     d=d.slice(0,st)+(/^[×÷]/.test(rest)?"("+seg+")":seg)+rest}
   var v2=evalExpr(d);if(v2===null||!isFinite(v2)||Math.abs(v2-val)>Math.abs(val)*1e-9+1e-12)return "";
   return d}
-function evalExpr(e){
+/* ===== দোকানের হাত ক্যালকুলেটরের মতো হিসাব (বাঁ থেকে ডানে, চাপার সাথে সাথে) ===== */
+function r15(x){return parseFloat(x.toPrecision(15))}
+function applyOp(a,op,b,pc){
+  var r;
+  if(pc){r=op==="+"?a+a*b/100:op==="−"?a-a*b/100:op==="×"?a*b/100:a*100/b}
+  else{r=op==="+"?a+b:op==="−"?a-b:op==="×"?a*b:a/b}
+  return isFinite(r)?r15(r):r}
+function parseLTR(e){
+  var i=0,n=e.length,m;
+  function num(){var neg=false;if(e.charAt(i)==="−"){neg=true;i++}
+    var v;
+    if(e.charAt(i)==="("){i++;var g=seq(true);if(g===null||g.trail||e.charAt(i)!==")")return null;i++;v=g.v}
+    else{m=/^(\d+\.?\d*|\.\d*)/.exec(e.slice(i));if(!m)return null;
+      i+=m[0].length;v=parseFloat(m[0]);if(isNaN(v))v=0}
+    return neg?-v:v}
+  function seq(inner){
+    var a=num();if(a===null)return null;
+    if(e.charAt(i)==="%"){a=a/100;i++}
+    var last=null,trail=null;
+    while(i<n&&!(inner&&e.charAt(i)===")")){
+      var op=e.charAt(i);if(!/[+×÷−]/.test(op))return null;i++;
+      var b=num();if(b===null){trail=op;break}
+      var pc=false;if(e.charAt(i)==="%"){pc=true;i++}
+      last={op:op,n:b,pct:pc};a=applyOp(a,op,b,pc)}
+    return {v:a,last:last,trail:trail}}
+  var R=seq(false);if(R!==null&&i<n)return null;return R}
+function evalExpr(e){var P=parseLTR(e);return P===null?null:(typeof P.v==="number"?P.v:null)}
+/* ===== মূল ফাইলের হিসাব (হুবহু কপি, শুধু নাম বদলানো): হাত-ক্যালকুলেটর আর মূল নিয়মে ফল আলাদা কিনা যাচাইয়ে ব্যবহৃত ===== */
+function evalExprNormal(e){
   var t=e.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-");
   var pm;while((pm=/(?<=[\d)])([+\-])(\d+\.?\d*|\.\d+)%/.exec(t))){var st=grpStart(t,pm.index),L=t.slice(st,pm.index);t=t.slice(0,st)+"("+L+pm[1]+"(("+L+")*"+pm[2]+"/100))"+t.slice(pm.index+pm[0].length)}
   t=t.replace(/(\d+\.?\d*|\.\d+|\))%/g,"($1/100)");
@@ -912,6 +941,30 @@ function evalExpr(e){
   if(!t||!/^[\d+\-*\/.()\s]+$/.test(t))return null;
   try{var v=Function('"use strict";return ('+t+')')();return typeof v==="number"?v:null}catch(err){return null}
 }
+/* ===== নোট: গণিতের নিয়মে ফল আলাদা হলে বন্ধনী সহ নোট ===== */
+function wrapLow(s){
+  var i=0,n=s.length;
+  function atom(){var st=i;if(s.charAt(i)==="−")i++;
+    if(s.charAt(i)==="("){var d=0;for(;i<n;i++){var c=s.charAt(i);if(c==="(")d++;else if(c===")"){d--;if(d===0){i++;break}}}if(d!==0)return null}
+    else{var m=/^(\d+\.?\d*|\.\d+)/.exec(s.slice(i));if(!m)return null;i+=m[0].length}
+    var t=s.slice(st,i),gm=/^(−?)\((.*)\)$/.exec(t);
+    return gm?gm[1]+"("+wrapLow(gm[2])+")":t}
+  var a=atom();if(a===null)return s;
+  var cur=a,low=false;
+  while(i<n){var op=s.charAt(i);if(!/[+×÷−]/.test(op))return s;i++;
+    var b=atom();if(b===null)return s;
+    if((op==="×"||op==="÷")&&low){cur="("+cur+")";low=false}
+    cur+=op+b;if(op==="+"||op==="−")low=true}
+  return cur}
+function noteFor(e,v){
+  var base=pctNote(e,v);
+  var vo=evalExprNormal(e);
+  if(vo!==null&&isFinite(vo)&&isFinite(v)&&Math.abs(vo-v)<=1e-9*Math.max(1,Math.abs(vo),Math.abs(v)))return base;
+  var core=e.replace(/[+×÷−]+$/,"");
+  var src=base?base.replace(/[+×÷−]+$/,""):(/%/.test(core)?"":core);
+  if(!src)return base;
+  var w=wrapLow(src);
+  return w!==src?w:base}
 function current(){var v=evalExpr(expr);return v===null?0:v}
 function lastNum(){var m=expr.match(/\d+\.?\d*$|\.\d*$/);return m?m[0]:null}
 function render(){
@@ -923,11 +976,18 @@ function render(){
     sub.textContent=expr===""?"":fmtExpr(expr);
     if(expr==="")main.textContent="0";
     else if(/^\d*\.?\d*$/.test(expr)){main.textContent=fmtNum(expr)}
-    else{var v=evalExpr(expr);main.textContent=v===null?"0":fmtVal(v)}
+    else{
+      var _tm=/(?:^|[+×÷−])(−)?(\d+\.?\d*|\.\d*)$/.exec(expr);
+      if(_tm){main.textContent=(_tm[1]?"−":"")+fmtNum(_tm[2])}
+      else{var v=evalExpr(expr);main.textContent=v===null?"0":fmtVal(v)}}
   }
-  var pn=document.getElementById("pnote");
-  if(done&&!isErr&&pnote&&expr===pnoteRes){var pk=pnote+"="+expr,was=pn.classList.contains("on")&&pn.dataset.k===pk;
-    pn.innerHTML='<span class="pnl">নোট:</span> '+fmtExpr(pnote)+' = '+fmtVal(parseFloat(expr.replace("−","-")));pn.dataset.k=pk;
+  var pn=document.getElementById("pnote"),_nt="",_nv=0,_nk="";
+  if(done&&!isErr&&pnote&&expr===pnoteRes){_nt=pnote;_nv=parseFloat(expr.replace("−","-"));_nk=pnote+"="+expr}
+  else if(!done&&!isErr&&/%[+×÷−]*$/.test(expr)){var _lv=evalExpr(expr);
+    if(_lv!==null&&isFinite(_lv)){var _nd=noteFor(expr,_lv);
+      if(_nd){_nt=_nd.replace(/[+×÷−]+$/,"");_nv=_lv;var _ls=plain(parseFloat(_lv.toPrecision(15)));_nk=_nt+"="+(_ls===null?"":_ls.replace("-","−"))}}}
+  if(_nt){var was=pn.classList.contains("on")&&pn.dataset.k===_nk;
+    pn.innerHTML='<span class="pnl">নোট:</span> '+fmtExpr(_nt)+' = '+fmtVal(_nv);pn.dataset.k=_nk;
     if(!was){pn.classList.remove("on");void pn.offsetWidth;pn.classList.add("on")}setTimeout(fit,40)}
   else if(pn.classList.contains("on")){pn.classList.remove("on");pn.innerHTML="";pn.dataset.k=""}
   fit();
@@ -943,6 +1003,7 @@ function press(k){
   pnote="";
   var isOp=/^[+×÷−]$/.test(k);
   if(isErr){isErr=false;expr="";lastExpr="";done=false}
+  if(done&&k==="back"&&lastExpr&&/^[\d.+×÷−%]+$/.test(lastExpr)&&parseLTR(lastExpr)!==null){expr=lastExpr;done=false;if(S.rpb!==false)riseBack();render();return}
   if(done&&k==="="){if(S.rpe!==false)riseMain();return}
   if(done){if(/^[\d.]$/.test(k)||k==="mr")expr="";done=false}
   if(/^\d$/.test(k)&&!/%$/.test(expr)){var _l=lastNum();if(_l==="0")expr=expr.slice(0,-1)+k;else if(_l===null||_l.replace(".","").length<MAXD)expr+=k}
@@ -956,7 +1017,9 @@ function press(k){
   else if(k==="%"){if(/\d$/.test(expr))expr+="%"}
   else if(k==="C"){expr="";lastExpr="";isErr=false}
   else if(k==="back"){expr=expr.slice(0,-1);if(S.rpb!==false)riseBack()}
-  else if(k==="="){var v=evalExpr(expr);if(v!==null&&/[+×÷−%]/.test(expr.replace(/^−/,""))){lastExpr=expr;var ps=isFinite(v)?plain(parseFloat(v.toPrecision(15))):null;if(ps===null){expr="";isErr=true;done=true}else{var _pn=pctNote(lastExpr,v);expr=ps.replace("-","−");done=true;pnote=_pn;pnoteRes=expr;addHist(lastExpr,expr,null,null,_pn);riseMain()}}else if(S.rpe!==false)riseMain()}
+  else if(k==="="){var _P=parseLTR(expr),v=_P===null?null:_P.v;
+    if(v!==null&&/[+×÷−%]/.test(expr.replace(/^−/,""))){
+      lastExpr=expr;var ps=isFinite(v)?plain(parseFloat(v.toPrecision(15))):null;if(ps===null){expr="";isErr=true;done=true}else{var _pn=noteFor(lastExpr,v);expr=ps.replace("-","−");done=true;pnote=_pn;pnoteRes=expr;addHist(lastExpr,expr,null,null,_pn);riseMain()}}else if(S.rpe!==false)riseMain()}
   else if(k==="mc"){memory=0;save("calc_mem",0)}
   else if(k==="m+"||k==="m-"){
     var _v=expr===""?null:evalExpr(expr);
@@ -966,7 +1029,7 @@ function press(k){
         memory=parseFloat(_m.toPrecision(15));save("calc_mem",memory);
         if(!done){var _ps=plain(parseFloat(_v.toPrecision(15))),_pn="";
           if(_ps!==null){
-            if(/[+×÷−%]/.test(expr.replace(/^−/,""))){lastExpr=expr;_pn=pctNote(expr,_v);addHist(lastExpr,_ps.replace("-","−"),null,null,_pn)}else lastExpr="";
+            if(/[+×÷−%]/.test(expr.replace(/^−/,""))){lastExpr=expr;_pn=noteFor(expr,_v);addHist(lastExpr,_ps.replace("-","−"),null,null,_pn)}else lastExpr="";
             expr=_ps.replace("-","−");done=true;pnote=_pn;pnoteRes=expr;riseMain()}}
       }
     }
