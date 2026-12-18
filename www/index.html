@@ -18,7 +18,7 @@ html,body{height:100%;margin:0;background:var(--bg);color:var(--txt);font-family
 .mem{height:30px;font-size:22px;color:var(--dim);white-space:nowrap;overflow:hidden}
 .sub{text-align:right;white-space:nowrap;overflow-x:auto;overflow-y:hidden;font-size:30px;color:var(--dim);height:48px;line-height:40px;margin-top:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x}
 .sub::-webkit-scrollbar{display:none}
-.main{text-align:right;white-space:nowrap;overflow-x:auto;overflow-y:hidden;font-size:76px;font-weight:500;line-height:1.15;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x}
+.main{text-align:right;white-space:nowrap;overflow-x:auto;overflow-y:hidden;font-size:64px;font-weight:500;line-height:1.15;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x}
 .pad{touch-action:manipulation;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(6,minmax(0,1fr));gap:9px;padding:12px 10px calc(12px);height:60%;box-sizing:border-box}
 button{border:0;margin:0;padding:0;background:var(--key);color:var(--txt);font:inherit;font-size:34px;border-radius:16px;cursor:pointer}
 button:active{filter:brightness(1.4)}
@@ -544,7 +544,13 @@ html[data-theme=light] .af input[type=time]{color-scheme:light}
 .cfres[hidden]{display:none}
 .cfa{display:flex;gap:10px;margin-top:10px}
 .cfa button{flex:1;font-size:16px;padding:12px 0;border-radius:14px}
-.cfa .p{background:var(--acc);color:#fff}
+.cfa button{transition:background .35s,color .35s}
+.cfa button:active{background:var(--acc);color:#fff;filter:none;transition:none}
+html[data-theme=light] .cfa button:not(:active){background:var(--m);box-shadow:inset 0 0 0 1px var(--line)}
+html[data-theme=cream] .cfa button:not(:active){background:var(--m);box-shadow:inset 0 0 0 1px var(--line)}
+html[data-theme=cpastel] .cfa button:not(:active){background:var(--m);box-shadow:inset 0 0 0 1px var(--line)}
+html[data-theme=cmixl] .cfa button:not(:active){background:var(--m);box-shadow:inset 0 0 0 1px var(--line)}
+html[data-theme=cfulll] .cfa button:not(:active){background:var(--m);box-shadow:inset 0 0 0 1px var(--line)}
 .cfclr{align-self:center;background:transparent;color:var(--dim);font-size:15px;padding:10px 18px;border-radius:12px}
 
 /* v18: কাপড়ের হিসাব */
@@ -559,7 +565,6 @@ html[data-theme=light] .af input[type=time]{color-scheme:light}
 .cltabs button{flex:1;min-height:48px;padding:6px 4px;border:0;border-radius:12px;background:var(--key);color:var(--txt);font-size:13.5px;line-height:1.3;font-family:inherit}
 .cltabs button.on{background:var(--acc);color:#fff}
 .clstat{font-size:13px;line-height:1.6;color:var(--dim);padding-bottom:10px}
-.cfa .p{flex:1.1}
 
 /* v20: প্রতি পিসের দর */
 .cfg.g3e{grid-template-columns:1fr 1fr 1.2fr}
@@ -653,6 +658,8 @@ button.hico:active{filter:brightness(.88);transform:scale(.94)}
 .cftabs button small:empty{display:none}
 .cfg label{font-size:15px}
 .cfg label .lt small{font-size:12px}
+#tm .cfg label .lt.en{font-size:12.5px}
+#tm .cfg label .lt.en small{font-size:10.5px}
 .cfg input{border:1.5px solid var(--line);border:1.5px solid color-mix(in srgb,var(--txt) 32%,transparent);font-size:18px}
 .cfg input::placeholder{opacity:.8}
 /* v40: লেবেল সবসময় দুই লাইনে (নাম ওপরে, একক নিচে) */
@@ -848,6 +855,16 @@ html[lang=en] .aauth2{display:none}
 #cl .cfg label .lt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html[lang=en] #tm .cfg label .lt{font-size:min(14px,3.4vw);font-size:clamp(11px,3.4vw,14px)}
 @media (max-width:330px){#menu button{font-size:14px;letter-spacing:-.1px} .cfg.g4c label{font-size:13.5px}}
+
+/* ক্যালকুলেটর মোড: মেনুর বিকল্প ও পর্দার ছোট চিহ্ন */
+.menu .mt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.25;min-width:0}
+.menu .ms{font-size:12px;font-weight:400;color:var(--dim);margin-top:1px}
+.menu .msw{position:relative;flex:none;margin-left:auto;width:40px;height:20px;border-radius:10px;background:var(--acc)}
+.menu .msw::before{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .2s}
+.menu .msw::after{content:"";position:absolute;inset:-14px -10px}
+.menu .msw.on::before{transform:translateX(20px)}
+.menu button[data-m=mode]:active{background:transparent}
+.mdtag{flex:none;font-size:10px;color:var(--dim);border:1px solid var(--line);border:1px solid color-mix(in srgb,var(--dim) 45%,transparent);border-radius:999px;padding:0 6px;margin-right:8px;line-height:1.3;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -855,7 +872,7 @@ html[lang=en] #tm .cfg label .lt{font-size:min(14px,3.4vw);font-size:clamp(11px,
 <script>try{var _s=JSON.parse(localStorage.getItem("calc_set")||"{}");if(_s.intro===false)document.getElementById("splash").remove();else if(_s.ia==="keys"||_s.ia==="bloom"||_s.ia==="morph"){document.getElementById("splash").remove();document.documentElement.setAttribute("data-intro",_s.ia)}}catch(e){}</script>
 <div class="app" id="app">
   <div class="disp" id="disp">
-    <div class="top"><button class="hbtn" id="mbtn" aria-label="মেনু"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="mem" id="mem"></div><button class="hbtn" id="abtn" aria-label="বয়স"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button><button class="hbtn" id="sbtn" aria-label="সেটিংস"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button class="hbtn" id="hbtn" aria-label="আগের হিসাব"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></button></div>
+    <div class="top"><button class="hbtn" id="mbtn" aria-label="মেনু"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="mem" id="mem"></div><div class="mdtag" id="mdtag">সাধারণ মোড</div><button class="hbtn" id="abtn" aria-label="বয়স"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button><button class="hbtn" id="sbtn" aria-label="সেটিংস"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button class="hbtn" id="hbtn" aria-label="আগের হিসাব"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></button></div>
     <div class="hist" id="hist" hidden></div>
     <div class="sub" id="sub"></div>
     <div class="main" id="main">0</div>
@@ -890,19 +907,19 @@ function plain(n){var s=String(n);if(!/e/i.test(s))return s;var m=s.match(/^(-?)
 function fmtVal(n){if(!isFinite(n))return "ত্রুটি";var a=Math.abs(n);if(a>=1e15){return n.toExponential(14).replace(/\.?0+e/,"e").replace("e+","e").replace("-","−")}var s=plain(parseFloat(n.toPrecision(15)));return fmtNum(s).replace("-","−")}
 function grpStart(t,i){var d=0;for(var k=i-1;k>=0;k--){var c=t.charAt(k);if(c===")")d++;else if(c==="("){if(d===0)return k+1;d--}}return 0}
 var pnote="",pnoteRes="";
-function pctNote(e,val){
+function pctNoteShop(e,val){
   var rx=/(?<=[\d)])([+−×÷])(\d+\.?\d*|\.\d+)%/;if(!rx.test(e))return "";
   var d=e,g=0,pm;
   while((pm=rx.exec(d))&&g++<30){
     if(pm[1]==="×"||pm[1]==="÷"){d=d.slice(0,pm.index)+(pm[1]==="×"?"×"+pm[2]+"÷100":"×100÷"+pm[2])+d.slice(pm.index+pm[0].length);continue}
-    var st=grpStart(d,pm.index),L=d.slice(st,pm.index),lv=evalExpr(L);
+    var st=grpStart(d,pm.index),L=d.slice(st,pm.index),lv=evalExprShop(L);
     if(lv===null||!isFinite(lv))return "";
     var amt=parseFloat((lv*parseFloat(pm[2])/100).toPrecision(12)),op=pm[1];
     if(amt<0){amt=-amt;op=op==="+"?"−":"+"}
     var as=plain(amt);if(as===null)return "";
     var rest=d.slice(pm.index+pm[0].length),seg=L+op+as;
     d=d.slice(0,st)+(/^[×÷]/.test(rest)?"("+seg+")":seg)+rest}
-  var v2=evalExpr(d);if(v2===null||!isFinite(v2)||Math.abs(v2-val)>Math.abs(val)*1e-9+1e-12)return "";
+  var v2=evalExprShop(d);if(v2===null||!isFinite(v2)||Math.abs(v2-val)>Math.abs(val)*1e-9+1e-12)return "";
   return d}
 /* ===== দোকানের হাত ক্যালকুলেটরের মতো হিসাব (বাঁ থেকে ডানে, চাপার সাথে সাথে) ===== */
 function r15(x){return parseFloat(x.toPrecision(15))}
@@ -930,11 +947,12 @@ function parseLTR(e){
       last={op:op,n:b,pct:pc};a=applyOp(a,op,b,pc)}
     return {v:a,last:last,trail:trail}}
   var R=seq(false);if(R!==null&&i<n)return null;return R}
-function evalExpr(e){var P=parseLTR(e);return P===null?null:(typeof P.v==="number"?P.v:null)}
-/* ===== মূল ফাইলের হিসাব (হুবহু কপি, শুধু নাম বদলানো): হাত-ক্যালকুলেটর আর মূল নিয়মে ফল আলাদা কিনা যাচাইয়ে ব্যবহৃত ===== */
+function evalExprShop(e){var P=parseLTR(e);return P===null?null:(typeof P.v==="number"?P.v:null)}
+/* ===== সাধারণ মোডের হিসাব: মূল ফাইলের কোড + ফোনের মতো একটাই পরিবর্তন (+/− এর B% এর ঠিক পরে × ÷ থাকলে B% শুধু B/100) ===== */
 function evalExprNormal(e){
   var t=e.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-");
-  var pm;while((pm=/(?<=[\d)])([+\-])(\d+\.?\d*|\.\d+)%/.exec(t))){var st=grpStart(t,pm.index),L=t.slice(st,pm.index);t=t.slice(0,st)+"("+L+pm[1]+"(("+L+")*"+pm[2]+"/100))"+t.slice(pm.index+pm[0].length)}
+  t=t.replace(/[+\-*\/.(]+$/,"");
+  var pm;while((pm=/(?<=[\d)])([+\-])(\d+\.?\d*|\.\d+)%(?![*\/])/.exec(t))){var st=grpStart(t,pm.index),L=t.slice(st,pm.index);t=t.slice(0,st)+"("+L+pm[1]+"(("+L+")*"+pm[2]+"/100))"+t.slice(pm.index+pm[0].length)}
   t=t.replace(/(\d+\.?\d*|\.\d+|\))%/g,"($1/100)");
   t=t.replace(/(^|[^\d.])0+(?=\d)/g,"$1");
   t=t.replace(/[+\-*\/.(]+$/,"");
@@ -956,8 +974,8 @@ function wrapLow(s){
     if((op==="×"||op==="÷")&&low){cur="("+cur+")";low=false}
     cur+=op+b;if(op==="+"||op==="−")low=true}
   return cur}
-function noteFor(e,v){
-  var base=pctNote(e,v);
+function noteForShop(e,v){
+  var base=pctNoteShop(e,v);
   var vo=evalExprNormal(e);
   if(vo!==null&&isFinite(vo)&&isFinite(v)&&Math.abs(vo-v)<=1e-9*Math.max(1,Math.abs(vo),Math.abs(v)))return base;
   var core=e.replace(/[+×÷−]+$/,"");
@@ -965,6 +983,39 @@ function noteFor(e,v){
   if(!src)return base;
   var w=wrapLow(src);
   return w!==src?w:base}
+function pctNoteNormal(e,val){
+  var rx=/(?<=[\d)])([+−])(\d+\.?\d*|\.\d+)%/;if(!rx.test(e))return "";
+  var d=e,g=0,pm;
+  while((pm=rx.exec(d))&&g++<30){
+    var rest=d.slice(pm.index+pm[0].length);
+    if(/^[×÷]−?[\d.]/.test(rest)){var ds=plain(parseFloat(pm[2])/100);if(ds===null)return "";d=d.slice(0,pm.index)+pm[1]+ds+rest;continue}
+    var st=grpStart(d,pm.index),L=d.slice(st,pm.index),lv=evalExprNormal(L);
+    if(lv===null||!isFinite(lv))return "";
+    var amt=parseFloat((lv*parseFloat(pm[2])/100).toPrecision(12)),op=pm[1];
+    if(amt<0){amt=-amt;op=op==="+"?"−":"+"}
+    var as=plain(amt);if(as===null)return "";
+    var seg=L+op+as;
+    d=d.slice(0,st)+(/^[×÷]/.test(rest)?"("+seg+")":seg)+rest}
+  var v2=evalExprNormal(d);if(v2===null||!isFinite(v2)||Math.abs(v2-val)>Math.abs(val)*1e-9+1e-12)return "";
+  return d}
+/* ===== ক্যালকুলেটর মোড: "shop" (দোকান, হাত-ক্যালকুলেটর) / "normal" (সাধারণ, ফোনের ক্যালকুলেটর) ===== */
+function NM(){return typeof S!=="undefined"&&!!S&&S.cm==="normal"}
+function evalExpr(e){return NM()?evalExprNormal(e):evalExprShop(e)}
+function noteFor(e,v){return NM()?pctNoteNormal(e,v):noteForShop(e,v)}
+var modeApplied=null;
+function setMode(m){
+  m=m==="normal"?"normal":"shop";
+  var ch=modeApplied!==null&&modeApplied!==m;
+  S.cm=m;
+  if(ch){expr="";lastExpr="";done=false;isErr=false;pnote="";pnoteRes=""}
+  modeApplied=m;
+  var t=$("mdtag"),v=$("mmv"),w=$("msw"),nm=m==="normal"?"সাধারণ মোড":"দোকান মোড";
+  if(t)t.textContent=nm;
+  if(v)v.textContent=nm;
+  if(w){w.classList.toggle("on",m==="normal");w.setAttribute("aria-checked",m==="normal"?"true":"false")}
+  if(ch)render()}
+function modeSync(){setMode(S.cm)}
+function toggleMode(){setMode(NM()?"shop":"normal");applySet()}
 function current(){var v=evalExpr(expr);return v===null?0:v}
 function lastNum(){var m=expr.match(/\d+\.?\d*$|\.\d*$/);return m?m[0]:null}
 function render(){
@@ -977,7 +1028,7 @@ function render(){
     if(expr==="")main.textContent="0";
     else if(/^\d*\.?\d*$/.test(expr)){main.textContent=fmtNum(expr)}
     else{
-      var _tm=/(?:^|[+×÷−])(−)?(\d+\.?\d*|\.\d*)$/.exec(expr);
+      var _tm=NM()?null:/(?:^|[+×÷−])(−)?(\d+\.?\d*|\.\d*)$/.exec(expr);
       if(_tm){main.textContent=(_tm[1]?"−":"")+fmtNum(_tm[2])}
       else{var v=evalExpr(expr);main.textContent=v===null?"0":fmtVal(v)}}
   }
@@ -994,7 +1045,7 @@ function render(){
 }
 function fitEl(el,max,min){var size=max;el.style.fontSize=size+"px";
   while(el.scrollWidth>el.clientWidth&&size>min){size-=1;el.style.fontSize=size+"px"}}
-function fit(){var m=document.getElementById("main");fitEl(m,histOpen?56:76,36);m.scrollLeft=m.scrollWidth;var s=document.getElementById("sub");s.scrollLeft=s.scrollWidth;var pn=document.getElementById("pnote");if(pn&&pn.classList.contains("on")){pn.style.fontSize="";var z=13;while(pn.scrollWidth>pn.clientWidth+1&&z>11){z-=.5;pn.style.fontSize=z+"px"}pn.scrollLeft=pn.scrollWidth;noteEdges(pn)}}
+function fit(){var m=document.getElementById("main");fitEl(m,histOpen?50:64,36);m.scrollLeft=m.scrollWidth;var s=document.getElementById("sub");s.scrollLeft=s.scrollWidth;var pn=document.getElementById("pnote");if(pn&&pn.classList.contains("on")){pn.style.fontSize="";var z=13;while(pn.scrollWidth>pn.clientWidth+1&&z>11){z-=.5;pn.style.fontSize=z+"px"}pn.scrollLeft=pn.scrollWidth;noteEdges(pn)}}
 function noteEdges(pn){var o=pn.scrollWidth>pn.clientWidth+1,mx=pn.scrollWidth-pn.clientWidth;pn.style.setProperty("--fl",o&&pn.scrollLeft>1?"12px":"0px");pn.style.setProperty("--fr",o&&pn.scrollLeft<mx-1?"12px":"0px")}
 document.getElementById("pnote").addEventListener("scroll",function(){noteEdges(this)},{passive:true})
 function riseMain(){var m=document.getElementById("main");m.classList.remove("rise","rise2");void m.offsetWidth;m.classList.add("rise")}
@@ -1017,8 +1068,8 @@ function press(k){
   else if(k==="%"){if(/\d$/.test(expr))expr+="%"}
   else if(k==="C"){expr="";lastExpr="";isErr=false}
   else if(k==="back"){expr=expr.slice(0,-1);if(S.rpb!==false)riseBack()}
-  else if(k==="="){var _P=parseLTR(expr),v=_P===null?null:_P.v;
-    if(v!==null&&/[+×÷−%]/.test(expr.replace(/^−/,""))){
+  else if(k==="="){var v=evalExpr(expr);
+    if(v!==null&&!(NM()&&/[+×÷−]$/.test(expr))&&/[+×÷−%]/.test(expr.replace(/^−/,""))){
       lastExpr=expr;var ps=isFinite(v)?plain(parseFloat(v.toPrecision(15))):null;if(ps===null){expr="";isErr=true;done=true}else{var _pn=noteFor(lastExpr,v);expr=ps.replace("-","−");done=true;pnote=_pn;pnoteRes=expr;addHist(lastExpr,expr,null,null,_pn);riseMain()}}else if(S.rpe!==false)riseMain()}
   else if(k==="mc"){memory=0;save("calc_mem",0)}
   else if(k==="m+"||k==="m-"){
@@ -1113,7 +1164,7 @@ document.getElementById("hist").addEventListener("click",function(e){
 });
 (function(){var pad=document.getElementById("pad");function go(e){var b=e.target.closest("button");if(b){fb(b);if(b.dataset.k==="C")swipeAway();press(b.dataset.k)}}pad.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse"&&e.button!==0)return;go(e)});pad.addEventListener("click",function(e){if(e.detail===0)go(e)})})();
 render();
-var S={intro:true,ia:"logo",bn:false,snd:true,st:"tick",vol:60,vib:true,flash:true,th:"cmix",acc:"#f5900a",ma:"mix",mk:"normal",rpe:true,rpb:false},ACCS=["#f5900a","#3a9bff","#2ecc71","#e84a8a","#f1c40f","#9b6bff","#d9731a"],actx=null; var DEFS=JSON.parse(JSON.stringify(S)); try{Object.assign(S,JSON.parse(load("calc_set")||"{}"))}catch(e){}
+var S={intro:true,ia:"logo",bn:false,snd:true,st:"tick",vol:60,vib:true,flash:true,th:"cmix",acc:"#f5900a",ma:"mix",mk:"normal",rpe:true,rpb:false,cm:"normal"},ACCS=["#f5900a","#3a9bff","#2ecc71","#e84a8a","#f1c40f","#9b6bff","#d9731a"],actx=null; var DEFS=JSON.parse(JSON.stringify(S)); try{Object.assign(S,JSON.parse(load("calc_set")||"{}"))}catch(e){}
 (function(){var sv={};try{sv=JSON.parse(load("calc_set")||"{}")}catch(e){}if(sv.rp===false&&sv.rpe===undefined&&sv.rpb===undefined){S.rpe=false;S.rpb=false}delete S.rp})();
 function $(i){return document.getElementById(i)}
 var THACC={dark:"#f5900a",light:"#f5900a",amoled:"#f5900a",midnight:"#3a9bff",cream:"#d9731a",cmix:"#f5900a",cfull:"#f5900a",cpastel:"#e84a8a",cmixl:"#f5900a",cfulll:"#9b6bff"};
@@ -1541,7 +1592,7 @@ function cfUpdate(){
  if(R.c.n)h+='<div class="wrow stat"><span>চিরাই কাঠ</span><span>'+cfF(R.c.cft,2)+' CFT</span></div>';
  if(R.r.n)h+='<div class="wrow stat"><span>গোল কাঠ</span><span>'+cfF(R.r.cft,2)+' CFT</span></div>';
  if(price>0)h+='<div class="wrow stat"><span>মোট দাম</span><span>৳ '+cfF(price,2)+'</span></div>';
- h+='<div class="cfa"><button data-act="cfcopy">কপি</button><button data-act="cfshare">শেয়ার</button></div><div class="cfa"><button class="p" data-act="cfsave">আগের হিসাবে সেভ</button></div>';
+ h+='<div class="cfa"><button data-act="cfcopy">কপি</button><button data-act="cfshare">শেয়ার</button><button data-act="cfsave">সেভ</button></div>';
  box.innerHTML=h;box.hidden=false}
 function cfSave(){save(CFK,JSON.stringify(cf))}
 $("tm").addEventListener("input",function(e){var el=e.target;if(!el.dataset||!el.dataset.n)return;
@@ -1648,7 +1699,7 @@ function clUpdate(){
  if(near)h+='<div class="tmextra" style="margin:-6px 0 6px">'+near+'</div>';
  if(stat)h+='<div class="clstat">'+stat+'</div>';
  if(anyP)h+='<div class="wrow stat"><span>মোট দাম</span><span>৳ '+cfF(price,2)+'</span></div>';
- h+='<div class="cfa"><button data-act="clcopy">কপি</button><button data-act="clshare">শেয়ার</button><button class="p" data-act="clsave">সেভ</button></div>';
+ h+='<div class="cfa"><button data-act="clcopy">কপি</button><button data-act="clshare">শেয়ার</button><button data-act="clsave">সেভ</button></div>';
  box.innerHTML=h;box.hidden=false}
 function clSave(){save(CLK,JSON.stringify(cl))}
 $("cl").addEventListener("input",function(e){var el=e.target;if(!el.dataset||!el.dataset.n)return;
@@ -1691,7 +1742,7 @@ function pcRender(){var t=pc.t,tb=$("pctabs").children;
  for(var k=0;k<3;k++)tb[k].classList.toggle("on",+tb[k].dataset.pt===t);
  var ins=PCN[t].map(function(lab,i){return '<label>'+lbl(lab)+'<input type="text" inputmode="decimal" autocomplete="off" data-n="d" data-pi="'+i+'" value="'+cfEsc(conv(toEn(pc.v[t][i])))+'"></label>'}).join("");
  $("pcbody").innerHTML='<div class="cfc"><div class="pcsent" id="pcsent"></div><div class="cfg pcg" style="grid-template-columns:repeat('+PCN[t].length+',1fr)">'+ins+'</div></div>'+
- '<div class="ares cfres pcans"><div class="pcl">উত্তর</div><div class="tmbig pcd" id="pcbig">—</div><div class="terr" id="pcerr"></div><div id="pcrows"></div><div id="pcact" hidden><div class="cfa"><button data-act="pccopy">কপি</button><button class="p" data-act="pcshare">শেয়ার</button></div><div class="cfa"><button class="p" data-act="pcsave">আগের হিসাবে সেভ</button></div></div></div>'+
+ '<div class="ares cfres pcans"><div class="pcl">উত্তর</div><div class="tmbig pcd" id="pcbig">—</div><div class="terr" id="pcerr"></div><div id="pcrows"></div><div id="pcact" hidden><div class="cfa"><button data-act="pccopy">কপি</button><button data-act="pcshare">শেয়ার</button><button data-act="pcsave">সেভ</button></div></div></div>'+
  '<div class="pcnote">'+conv(PCH[t])+'</div><div class="pcnote">'+conv("টিপস: 250 × 12 % বা 250 + 12 % মূল ক্যালকুলেটরেই করা যায়।")+'</div><button class="cfclr" data-act="pcreset">মুছুন</button>';
  pcCalc()}
 function pcCalc(){var t=pc.t,v=pc.v[t],n=v.map(cfPn),bg=$("pcbig"),err=$("pcerr"),rw=$("pcrows"),act=$("pcact"),need=t===0?3:2,i,big,rows="",steps,ans="";
@@ -1876,7 +1927,7 @@ var _fit=fit;fit=function(){_fit();updFade($("main"));updFade($("sub"))};
 ["main","sub"].forEach(function(id){$(id).addEventListener("scroll",function(){updFade(this)},{passive:true})});
 fit();
 
-document.body.insertAdjacentHTML("beforeend",'<div class="undo" id="undo" hidden><span id="utxt"></span><button id="ubtn">ফিরিয়ে আনুন</button></div><div class="pop" id="emenu" hidden><button data-e="copyr">ফলাফল কপি</button><button data-e="copyf">হিসাবসহ কপি</button><button data-e="del">মুছুন</button></div><div class="menu" id="menu" hidden><button data-m="hist"><span class="mi" style="background:linear-gradient(135deg,#ffa24a,#f5700a)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8l0 4l2 2"/><path d="M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5"/></svg></span>আগের হিসাব</button><button data-m="cl"><span class="mi" style="background:linear-gradient(135deg,#5fe08a,#22b455)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l6 2v5h-3v8a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1v-8h-3v-5l6-2a3 3 0 0 0 6 0"/></svg></span>কাপড়ের হিসাব (গজ-গিরা)</button><button data-m="age"><span class="mi" style="background:linear-gradient(135deg,#ff7ab0,#e84a8a)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-12a2 2 0 0 1-2-2v-12z"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M4 11h16"/><path d="M11 15h1"/><path d="M12 15v3"/></svg></span>বয়সের ক্যালকুলেটর</button><button data-m="pc"><span class="mi" style="background:linear-gradient(135deg,#ffd45a,#f0a500)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/><path d="M19 5L5 19"/></svg></span>শতকরা হিসাব</button><button data-m="temp"><span class="mi" style="background:linear-gradient(135deg,#ff8a78,#e8432e)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/><path d="M20 9a3 3 0 0 0-3-3h-1a3 3 0 0 0-3 3v6a3 3 0 0 0 3 3h1a3 3 0 0 0 3-3"/></svg></span>তাপমাত্রা রূপান্তর</button><button data-m="wt"><span class="mi" style="background:linear-gradient(135deg,#b28bff,#7a4df0)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M6 6l6-1 6 1"/><path d="M12 3v17"/><path d="M9 12l-3-6-3 6a3 3 0 0 0 6 0"/><path d="M21 12l-3-6-3 6a3 3 0 0 0 6 0"/></svg></span>ওজন রূপান্তর</button><button data-m="len"><span class="mi" style="background:linear-gradient(135deg,#5cb0ff,#2a7de8)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.875 12c.621 0 1.125 .512 1.125 1.143v5.714c0 .631 -.504 1.143 -1.125 1.143h-15.875a1 1 0 0 1 -1 -1v-5.857c0 -.631 .504 -1.143 1.125 -1.143h15.75"/><path d="M9 12v2"/><path d="M6 12v3"/><path d="M12 12v3"/><path d="M18 12v3"/><path d="M15 12v2"/><path d="M3 3v4"/><path d="M3 5h18"/><path d="M21 3v4"/></svg></span>দৈর্ঘ্য রূপান্তর</button><button data-m="vl"><span class="mi" style="background:linear-gradient(135deg,#4fd8e8,#13a6c4)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.502 19.423c2.602 2.105 6.395 2.105 8.996 0c2.602-2.105 3.262-5.708 1.566-8.546l-4.89-7.26c-.42-.625-1.287-.803-1.936-.397a1.376 1.376 0 0 0-.41.397l-4.893 7.26c-1.695 2.838-1.035 6.441 1.567 8.546z"/></svg></span>তরল রূপান্তর</button><button data-m="db"><span class="mi" style="background:linear-gradient(135deg,#7d8bff,#4a52e0)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a8 3 0 1 0 16 0a8 3 0 1 0-16 0"/><path d="M4 6v6a8 3 0 0 0 16 0v-6"/><path d="M4 12v6a8 3 0 0 0 16 0v-6"/></svg></span>ডেটা রূপান্তর</button><button data-m="time"><span class="mi" style="background:linear-gradient(135deg,#6fe0c0,#1fa889)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0"/><path d="M12 7v5l3 3"/></svg></span>সময় রূপান্তর</button><button data-m="tm"><span class="mi" style="background:linear-gradient(135deg,#d99a5b,#9a6234)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0"/><path d="M8.5 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0"/><path d="M12 12h.01"/></svg></span>কাঠের CFT হিসাব</button><button data-m="set"><span class="mi" style="background:linear-gradient(135deg,#a7acb8,#6b707c)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/><path d="M4 6l8 0"/><path d="M16 6l4 0"/><path d="M8 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/><path d="M4 12l2 0"/><path d="M10 12l10 0"/><path d="M17 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/><path d="M4 18l11 0"/><path d="M19 18l1 0"/></svg></span>সেটিংস</button><button data-m="about"><span class="mi" style="background:linear-gradient(135deg,#8fb3c9,#4f7791)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0"/><path d="M12 9h.01"/><path d="M11 12h1v4h1"/></svg></span>অ্যাবাউট</button></div>');
+document.body.insertAdjacentHTML("beforeend",'<div class="undo" id="undo" hidden><span id="utxt"></span><button id="ubtn">ফিরিয়ে আনুন</button></div><div class="pop" id="emenu" hidden><button data-e="copyr">ফলাফল কপি</button><button data-e="copyf">হিসাবসহ কপি</button><button data-e="del">মুছুন</button></div><div class="menu" id="menu" hidden><button data-m="mode"><span class="mi" style="background:linear-gradient(135deg,#6ea8ff,#3a6fe0)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-12a2 2 0 0 1-2-2z"/><path d="M8 7h8v3h-8z"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01M16 17h.01"/></svg></span><span class="mt">ক্যালকুলেটর মোড<span class="ms" id="mmv">সাধারণ মোড</span></span><span class="msw on" id="msw" role="switch" aria-checked="true"></span></button><button data-m="hist"><span class="mi" style="background:linear-gradient(135deg,#ffa24a,#f5700a)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8l0 4l2 2"/><path d="M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5"/></svg></span>আগের হিসাব</button><button data-m="cl"><span class="mi" style="background:linear-gradient(135deg,#5fe08a,#22b455)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l6 2v5h-3v8a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1v-8h-3v-5l6-2a3 3 0 0 0 6 0"/></svg></span>কাপড়ের হিসাব (গজ-গিরা)</button><button data-m="age"><span class="mi" style="background:linear-gradient(135deg,#ff7ab0,#e84a8a)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-12a2 2 0 0 1-2-2v-12z"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M4 11h16"/><path d="M11 15h1"/><path d="M12 15v3"/></svg></span>বয়সের ক্যালকুলেটর</button><button data-m="pc"><span class="mi" style="background:linear-gradient(135deg,#ffd45a,#f0a500)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/><path d="M19 5L5 19"/></svg></span>শতকরা হিসাব</button><button data-m="temp"><span class="mi" style="background:linear-gradient(135deg,#ff8a78,#e8432e)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/><path d="M20 9a3 3 0 0 0-3-3h-1a3 3 0 0 0-3 3v6a3 3 0 0 0 3 3h1a3 3 0 0 0 3-3"/></svg></span>তাপমাত্রা রূপান্তর</button><button data-m="wt"><span class="mi" style="background:linear-gradient(135deg,#b28bff,#7a4df0)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M6 6l6-1 6 1"/><path d="M12 3v17"/><path d="M9 12l-3-6-3 6a3 3 0 0 0 6 0"/><path d="M21 12l-3-6-3 6a3 3 0 0 0 6 0"/></svg></span>ওজন রূপান্তর</button><button data-m="len"><span class="mi" style="background:linear-gradient(135deg,#5cb0ff,#2a7de8)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.875 12c.621 0 1.125 .512 1.125 1.143v5.714c0 .631 -.504 1.143 -1.125 1.143h-15.875a1 1 0 0 1 -1 -1v-5.857c0 -.631 .504 -1.143 1.125 -1.143h15.75"/><path d="M9 12v2"/><path d="M6 12v3"/><path d="M12 12v3"/><path d="M18 12v3"/><path d="M15 12v2"/><path d="M3 3v4"/><path d="M3 5h18"/><path d="M21 3v4"/></svg></span>দৈর্ঘ্য রূপান্তর</button><button data-m="vl"><span class="mi" style="background:linear-gradient(135deg,#4fd8e8,#13a6c4)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.502 19.423c2.602 2.105 6.395 2.105 8.996 0c2.602-2.105 3.262-5.708 1.566-8.546l-4.89-7.26c-.42-.625-1.287-.803-1.936-.397a1.376 1.376 0 0 0-.41.397l-4.893 7.26c-1.695 2.838-1.035 6.441 1.567 8.546z"/></svg></span>তরল রূপান্তর</button><button data-m="db"><span class="mi" style="background:linear-gradient(135deg,#7d8bff,#4a52e0)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a8 3 0 1 0 16 0a8 3 0 1 0-16 0"/><path d="M4 6v6a8 3 0 0 0 16 0v-6"/><path d="M4 12v6a8 3 0 0 0 16 0v-6"/></svg></span>ডেটা রূপান্তর</button><button data-m="time"><span class="mi" style="background:linear-gradient(135deg,#6fe0c0,#1fa889)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0"/><path d="M12 7v5l3 3"/></svg></span>সময় রূপান্তর</button><button data-m="tm"><span class="mi" style="background:linear-gradient(135deg,#d99a5b,#9a6234)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0"/><path d="M8.5 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0"/><path d="M12 12h.01"/></svg></span>কাঠের CFT হিসাব</button><button data-m="set"><span class="mi" style="background:linear-gradient(135deg,#a7acb8,#6b707c)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/><path d="M4 6l8 0"/><path d="M16 6l4 0"/><path d="M8 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/><path d="M4 12l2 0"/><path d="M10 12l10 0"/><path d="M17 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/><path d="M4 18l11 0"/><path d="M19 18l1 0"/></svg></span>সেটিংস</button><button data-m="about"><span class="mi" style="background:linear-gradient(135deg,#8fb3c9,#4f7791)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0-18 0"/><path d="M12 9h.01"/><path d="M11 12h1v4h1"/></svg></span>অ্যাবাউট</button></div>');
 $("main").insertAdjacentHTML("afterend",'<div class="hhandle" id="hhandle"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></div>');
 var histT=null,undoT=null,undoData=null,emIdx=-1,lpT=null,lpX=0,lpY=0,lpFired=false;
 toggleHist=function(){
@@ -1975,7 +2026,9 @@ function menuClose(){var m=$("menu"),sc=$("mscrim");if(m.hidden)return;clearTime
  m.classList.remove("in");m.classList.add("out");
  menuT=setTimeout(function(){m.hidden=true;m.className="menu";sc.hidden=true},Math.round(300*menuK()))}
 $("mbtn").addEventListener("click",function(){if(menuIsOpen())menuClose();else menuOpen()});
-$("menu").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;menuClose();
+$("menu").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+ if(b.dataset.m==="mode"){if(e.target.closest(".msw"))toggleMode();return}
+ menuClose();
  if(b.dataset.m==="age")$("abtn").click();else if(b.dataset.m==="set")$("sbtn").click();else if(b.dataset.m==="hist")toggleHist();else if(b.dataset.m==="about")openAbout()});
 document.addEventListener("pointerdown",function(e){
  if(!$("emenu").hidden&&!e.target.closest("#emenu"))$("emenu").hidden=true;
@@ -2115,7 +2168,7 @@ window.addEventListener("resize",histFade);
  function q(k){return m.querySelector('[data-m="'+k+'"]')}
  function lbl(t,before){var d=document.createElement("div");d.className="mlbl";d.textContent=t;m.insertBefore(d,before)}
  var tmb=q("tm"),tp=q("temp");if(tmb&&tp)m.insertBefore(tmb,tp);
- lbl("হিসাব",q("hist"));lbl("রূপান্তর",tp);lbl("অন্যান্য",q("set"));
+ lbl("হিসাব",q("mode")||q("hist"));lbl("রূপান্তর",tp);lbl("অন্যান্য",q("set"));
  var ls=document.createElement("div");ls.className="mdlist";ls.id="mdlist";while(h.nextSibling)ls.appendChild(h.nextSibling);m.appendChild(ls);
  var x0=0,y0=0,on=false;
  function ts(e){if(e.touches.length!==1){on=false;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY;on=true}
@@ -2125,6 +2178,9 @@ window.addEventListener("resize",histFade);
  [m,$("mscrim")].forEach(function(el){el.addEventListener("touchstart",ts,{passive:true});el.addEventListener("touchmove",tm,{passive:true});el.addEventListener("touchend",te,{passive:true});el.addEventListener("touchcancel",te,{passive:true})});
 })();
 
+/* ===== মোড: সেটিংস রিসেট ইত্যাদিতে S.cm বদলালে পর্দা মেলানো ===== */
+(function(){var _asM=applySet;applySet=function(){_asM();modeSync()};modeSync()})();
+
 /* ===== ভাষা: বাংলা / English ===== */
 var EN={"1 গজ = 36 ইঞ্চি": "1 Goj (yard) = 36 in", "1 গজ = 16 গিরা": "1 Goj (yard) = 16 Gira", "1 গজ = 36 ইঞ্চি = 16 গিরা": "1 Goj (yard) = 36 in = 16 Gira", "1 গিরা = 2.25 ইঞ্চি": "1 Gira = 2.25 in", "ছাল বাদ": "Bark deduction", "মোট সংখ্যা 0 → হিসাব করা যায় না": "Total is 0 → cannot calculate", "আগের সংখ্যা 0 → হার বের করা যায় না": "Old number is 0 → cannot find the rate", "শতাংশ 0 → মূল সংখ্যা বের করা যায় না": "Percent is 0 → cannot find the original number", "প্রস্থ": "Width", "পুরুত্ব": "Thickness", "দর": "Rate", "সব সারির দর": "Rate for all rows", "সব পিসের দর": "Rate for all pieces", "বাজান": "Play", "ঠিক আছে": "OK", "তৈরি করেছেন": "Made by", "আব্দুল কাদের": "Abdul Kader", "বাংলা ক্যালকুলেটর, সাথে কাপড়, কাঠ, বয়স ও ইউনিট রূপান্তরের হিসাব।": "A Bangla calculator, plus cloth, timber, age and unit conversion tools.", "মেমোরি ও আগের হিসাবের ইতিহাস": "Memory and calculation history", "ওজন, দৈর্ঘ্য, তরল, তাপমাত্রা, ডেটা ও সময় রূপান্তর": "Weight, length, liquid, temperature, data and time conversion", "ইন্টারনেট ছাড়াই চলে · বিজ্ঞাপন নেই · কোনো তথ্য জমা বা পাঠানো হয় না (শুধু আপডেট দেখুন চাপলে GitHub থেকে সর্বশেষ ভার্সন জানা হয়)": "Works offline · No ads · No data is stored or sent (only when you tap Check for updates, the latest version is fetched from GitHub)", "মেনু": "Menu", "ক্যালকুলেটর": "Calculator", "হিসাব": "Calculators", "রূপান্তর": "Converters", "অন্যান্য": "More", "আগের হিসাব": "History", "কাপড়ের হিসাব (গজ-গিরা)": "Cloth Calculator", "কাপড়ের হিসাব": "Cloth Calculator", "বয়সের ক্যালকুলেটর": "Age Calculator", "বয়স": "Age", "শতকরা হিসাব": "Percentage Calculator", "শতকরা": "Percentage", "তাপমাত্রা রূপান্তর": "Temperature Converter", "তাপমাত্রা": "Temperature", "ওজন রূপান্তর": "Weight Converter", "ওজন": "Weight", "দৈর্ঘ্য রূপান্তর": "Length Converter", "দৈর্ঘ্য": "Length", "তরল রূপান্তর": "Liquid Converter", "তরল": "Liquid", "ডেটা রূপান্তর": "Data Converter", "ডেটা": "Data", "কাঠের CFT হিসাব": "Timber (CFT) Calculator", "কাঠের হিসাব (CFT)": "Timber Calculator (CFT)", "কাঠ": "Wood", "কাপড়": "Cloth", "সেটিংস": "Settings", "অ্যাবাউট": "About", "ত্রুটি": "Error", "সংখ্যা পাওয়া যায়নি": "No number found", "সংখ্যা অনেক বড়": "Number too large", "সংখ্যাটি এখানে পেস্ট করুন": "Paste the number here", "পেস্ট হয়েছে": "Pasted", "কপি": "Copy", "পেস্ট": "Paste", "শেয়ার": "Share", "কপি হয়েছে": "Copied", "কপি করা যায়নি": "Could not copy", "শেয়ার করা যায়নি": "Could not share", "কপি হয়েছে, এখন যেখানে খুশি পেস্ট করুন": "Copied. You can paste it anywhere.", "কপি করার মতো ফলাফল নেই": "No result to copy", "মুছুন": "Clear", "আবার চাপুন": "Press again", "নিশ্চিত? আবার চাপুন": "Sure? Press again", "সেভ": "Save", "ক্যালকুলেটরে ফিরুন": "Back to calculator", "আজ": "Today", "গতকাল": "Yesterday", "নির্বাচন করে মুছুন": "Select and delete", "সব": "All", "বাদ": "None", "বাতিল": "Cancel", "নির্বাচিত মুছুন": "Delete selected", "সব হিসাব মুছবেন?": "Delete all history?", "নির্বাচিত হিসাব মুছবেন?": "Delete selected items?", "সব মুছুন": "Delete all", "সব হিসাব মুছে গেছে": "All history deleted", "মুছে ফেলা হয়েছে": "Deleted", "ফিরিয়ে আনুন": "Undo", "ফলাফল কপি": "Copy result", "হিসাবসহ কপি": "Copy with expression", "এখনো কোনো হিসাব নেই": "No history yet", "= চাপলে হিসাব এখানে জমা হবে": "Press = and your calculations will appear here", "আগের হিসাবে সেভ হয়েছে": "Saved to history", "আগের হিসাবে সেভ": "Save to history", "নির্বাচন": "Select", "মুছে ফেলুন": "Delete", "চেহারা": "Appearance", "থিম": "Theme", "ডার্ক": "Dark", "লাইট": "Light", "গভীর নীল": "Deep Blue", "ক্রিম": "Cream", "মিশ্র": "Mixed", "রঙিন": "Colorful", "পেস্টেল": "Pastel", "মিশ্র হালকা": "Mixed Light", "রঙিন হালকা": "Colorful Light", "অ্যাকসেন্ট রং": "Accent color", "বাংলা সংখ্যা": "Bengali digits", "শব্দ ও কম্পন": "Sound & Vibration", "শব্দ": "Sound", "শব্দের ধরন": "Sound type", "ভলিউম": "Volume", "কম্পন": "Vibration", "অ্যানিমেশন ও ইফেক্ট": "Animations & Effects", "শুরুর অ্যানিমেশন": "Startup animation", "অ্যাপ খোলার সময় স্বাগত অ্যানিমেশন": "A welcome animation when the app opens", "অ্যানিমেশনের ধরন": "Animation style", "লোগো": "Logo", "কি বসা": "Keys drop", "ফুল ফোটা": "Flower bloom", "রঙের ঝলক": "Color flash", "বাটন চাপলে রঙ ঝলকাবে": "Buttons flash a color when pressed", "ফলাফলের নড়াচড়া": "Result motion", "= চাপলে ফলাফল ওপরে উঠে আসবে": "The result slides up when you press =", "মুছার নড়াচড়া": "Delete motion", "⌫ চাপলে সংখ্যা মুছার নড়াচড়া দেখাবে": "Shows a motion when ⌫ deletes digits", "উন্নত": "Advanced", "মেনুর অ্যানিমেশন ও গতি": "Menu animation & speed", "মেনু খোলা-বন্ধের ধরন ও গতি": "Style and speed of opening and closing the menu", "মেনুর অ্যানিমেশন": "Menu animation", "ডিফল্ট": "Default", "পপ": "Pop", "স্লাইড": "Slide", "সারি ধরে": "Row by row", "বন্ধ": "Off", "মেনুর গতি": "Menu speed", "দ্রুত": "Fast", "স্বাভাবিক": "Normal", "ধীর": "Slow", "ডিফল্ট সেটিংসে ফেরান": "Reset to default settings", "ডিফল্ট সেটিংসে ফেরানো হয়েছে": "Settings reset to default", "মোশন চালু": "Motion on", "মোশন": "Motion", "স্লাইড করে আসে, সারিগুলো একটা একটা করে ভেসে ওঠে": "Slides in; rows float up one by one", "স্লাইড করে আসে, সারিগুলো একসাথে ফুটে ওঠে": "Slides in; rows pop in together", "শুধু স্লাইড করে আসে": "Slides in only", "হালকা ভেসে আসে, সারিগুলো নিচ থেকে এক এক করে ওঠে": "Fades in gently; rows rise from below one by one", "সাউন্ড ও ভাইব্রেশন": "Sound & Vibration", "সাউন্ড · ভলিউম · ভাইব্রেশন": "Sound · Volume · Vibration", "ডিসপ্লে": "Display", "থিম · বাংলা সংখ্যা": "Theme · Bengali digits", "ভাষা": "Language", "ডার্ক · লাইট · রঙিন": "Dark · Light · Colorful", "ভাষা · বাংলা সংখ্যা": "Language · Bengali digits", "থিম · ভাষা · বাংলা সংখ্যা": "Theme · Language · Bengali digits", "কী ইফেক্ট · কালার": "Key effects · Color", "অ্যানিমেশন": "Animations", "স্টার্টআপ · মেনু · ফলাফল · মুছা": "Startup · Menu · Result · Delete", "সাউন্ড": "Sound", "সাউন্ডের ধরন": "Sound type", "ভাইব্রেশন": "Vibration", "কী ইফেক্ট": "Key effects", "কী ইফেক্ট কালার": "Key effect color", "স্টার্টআপ অ্যানিমেশন": "Startup animation", "মেনু মোশন": "Menu motion", "মেনু স্পিড": "Menu speed", "ক্লিক": "Click", "নিচু, চৌকো সুর": "Low, square tone", "কাঠের ঠোকার মতো, ছোট ও স্পষ্ট": "Like a wooden tap, short and clear", "কিবোর্ড": "Keyboard", "যান্ত্রিক কিবোর্ডের ক্লিকি খট": "Clicky mechanical-keyboard clack", "টিক": "Tick", "ছোট ও উঁচু সুর": "Short, high tone", "নরম": "Soft", "মোলায়েম কিবোর্ডের মতো": "Like a gentle keyboard", "বিপ": "Beep", "পুরনো ক্যালকুলেটরের মতো": "Like an old calculator", "বুদবুদ": "Bubble", "নিচ থেকে উঠে যাওয়া নরম সুর": "Soft tone rising upward", "ফোঁটা": "Drop", "পানির ফোঁটার মতো নেমে যায়": "Falls like a water drop", "ম্যারিম্বা": "Marimba", "হালকা বাদ্যযন্ত্রের মতো, মিষ্টি": "Light and sweet, like an instrument", "ঘণ্টা": "Bell", "ছোট ঘণ্টির টুং": "A small bell's ting", "যান্ত্রিক": "Mechanical", "সুরেলা": "Melodic", "জন্মতারিখ": "Date of birth", "কোন তারিখ পর্যন্ত": "Calculate up to", "আজকের তারিখ": "Today's date", "দিন": "Day", "মাস": "Month", "সাল": "Year", "দিন বাছুন": "Select day", "মাস বাছুন": "Select month", "সাল বাছুন": "Select year", "দুটো তারিখই ঠিকভাবে দিন (দিন, মাস ও 4 অঙ্কের সাল)": "Enter both dates correctly (day, month and 4-digit year)", "জন্মতারিখ শেষ তারিখের আগে হতে হবে": "Date of birth must be before the end date", "মোট মাস": "Total months", "মোট সপ্তাহ": "Total weeks", "মোট দিন": "Total days", "মোট ঘণ্টা": "Total hours", "জন্মবার": "Day of birth", "পরের জন্মদিন": "Next birthday", "বরফ জমে": "Freezing", "ঘরের তাপমাত্রা": "Room temp", "শরীর": "Body", "পানি ফোটে": "Boiling", "সেলসিয়াস (°C)": "Celsius (°C)", "ফারেনহাইট (°F)": "Fahrenheit (°F)", "কেলভিন (K)": "Kelvin (K)", "সূত্র: °F = °C × 9/5 + 32 · K = °C + 273.15": "Formula: °F = °C × 9/5 + 32 · K = °C + 273.15", "সঠিক সংখ্যা লিখুন": "Enter a valid number", "সংখ্যাটি অনেক বড়": "The number is too large", "পরম শূন্যের (−273.15°C) নিচে তাপমাত্রা সম্ভব নয়": "A temperature below absolute zero (−273.15°C) is not possible", "যোগ/বিয়োগ চিহ্ন": "Plus / minus sign", "যেকোনো ঘরে ওজন লিখুন ও ইউনিট বাছুন": "Enter weight in either box and choose a unit", "যেকোনো ঘরে দৈর্ঘ্য লিখুন ও ইউনিট বাছুন": "Enter length in either box and choose a unit", "যেকোনো ঘরে পরিমাণ লিখুন ও ইউনিট বাছুন": "Enter an amount in either box and choose a unit", "ইউনিট বাছুন": "Select unit", "অদলবদল": "Swap", "মিলিগ্রাম": "Milligram", "রতি": "Roti", "আনা": "Ana", "গ্রাম": "Gram (g)", "ভরি / তোলা": "Vori / Tola", "আউন্স": "Ounce (oz)", "ছটাক": "Chhotak", "পোয়া": "Poa", "পাউন্ড": "Pound (lb)", "সের": "Ser", "কেজি": "Kilogram (kg)", "মণ": "Mon", "কুইন্টাল": "Quintal", "মেট্রিক টন": "Metric ton", "মিলিমিটার": "Millimeter", "সেন্টিমিটার": "Centimeter", "ইঞ্চি": "Inch", "গিরা": "Gira", "ফুট": "Foot (ft)", "হাত": "Hat (cubit)", "গজ": "Goj (yard)", "মিটার": "Meter (m)", "রশি": "Roshi", "কিলোমিটার": "Kilometer", "মাইল": "Mile (mi)", "মিলিলিটার": "Milliliter (ml)", "চা চামচ": "Teaspoon", "টেবিল চামচ": "Tablespoon", "কাপ (US)": "Cup (US)", "লিটার": "Liter (L)", "গ্যালন (US)": "Gallon (US)", "গ্যালন (UK)": "Gallon (UK)", "ঘনমিটার": "Cubic meter", "বিট": "Bit", "বাইট": "Byte", "1024 (কম্পিউটার)": "1024 (Computer)", "1000 (স্টোরেজ কোম্পানি)": "1000 (Storage makers)", "চিরাই কাঠ": "Sawn timber", "গোল কাঠ": "Round log", "চিরাই কাঠ (CFT হিসাব)": "Sawn timber (CFT)", "গোল কাঠ (CFT হিসাব)": "Round log (CFT)", "প্রস্থ (ইঞ্চি)": "Width (in)", "পুরুত্ব (ইঞ্চি)": "Thickness (in)", "পিস": "Pieces", "বেড় (ইঞ্চি)": "Girth (in)", "সারি মুছুন": "Delete row", "দর (৳/CFT)": "Rate (৳/CFT)", "দৈর্ঘ্য ফুট বা হাতে (1 হাত = 1.5 ফুট)": "Length in feet or hat (1 hat = 1.5 ft)", "দৈর্ঘ্য × প্রস্থ × পুরুত্ব ÷ 144": "Length × Width × Thickness ÷ 144", "(বেড় ÷ 4)² × দৈর্ঘ্য ÷ 144": "(Girth ÷ 4)² × Length ÷ 144", "+ আরেকটা যোগ করুন": "+ Add another", "ছাল বাদ (ইঞ্চি)": "Bark deduction (in)", "সব সারির দর (৳/CFT)": "Rate for all rows (৳/CFT)", "সারিতে আলাদা দর না দিলে এই দরটা ধরা হবে": "This rate is used when a row has no rate of its own", "দাম (৳ প্রতি CFT)": "Price (৳ per CFT)", "মোট": "Total", "মোট দাম": "Total price", "গজ-গিরা": "Goj-Gira", "→ ইঞ্চি": "→ Inches", "→ গজ-গিরা": "→ Goj-Gira", "ইঞ্চি থেকে গজ-গিরা": "Inches to Goj-Gira", "গিরা থেকে গজ-গিরা": "Gira to Goj-Gira", "গজ-গিরা থেকে ইঞ্চি": "Goj-Gira to Inches", "1 গজ = 36 ইঞ্চি = 16 গিরা · 1 গিরা = 2.25 ইঞ্চি": "1 Goj = 36 in = 16 Gira · 1 Gira = 2.25 in", "প্রায়": "Approx.", "দর (৳)": "Rate (৳)", "সব পিসের দর (৳/গজ)": "Rate for all pieces (৳/Goj)", "মোট ইঞ্চি": "Total inches", "মোট গিরা": "Total Gira", "এই হিসাব মুছুন": "Clear this calculation", "শতকরা কত": "What percent", "বাড়া-কমার হার": "Change rate", "মূল সংখ্যা": "Original number", "মোট সংখ্যা": "Total", "অংশ": "Part", "কত-তে": "Out of", "আগের সংখ্যা": "Old number", "পরের সংখ্যা": "New number", "শতাংশ %": "Percent %", "উত্তর": "Answer", "মানে": "Means", "ধাপ": "Steps", "ফারাক": "Difference", "বৃদ্ধি": "Increase", "হ্রাস": "Decrease", "কোনো পরিবর্তন নেই": "No change", "মোট সংখ্যা ০ হলে হিসাব করা যায় না": "Cannot calculate when the total is 0", "আগের সংখ্যা ০ হলে হার বের করা যায় না": "Cannot find the rate when the old number is 0", "শতাংশ ০ হলে মূল সংখ্যা বের করা যায় না": "Cannot find the original number when the percent is 0", "টিপস: 250 × 12 % বা 250 + 12 % মূল ক্যালকুলেটরেই করা যায়।": "Tip: 250 × 12 % or 250 + 12 % works directly in the main calculator.", "সূত্র: অংশ × কত-তে ÷ মোট": "Formula: Part × Out of ÷ Total", "উদাহরণ: 250-তে 30 হলে 100-তে 12": "Example: if 30 out of 250, then 12 out of 100", "সূত্র: (পরের − আগের) × 100 ÷ আগের": "Formula: (New − Old) × 100 ÷ Old", "উদাহরণ: 250 থেকে 280 হলে 12% বৃদ্ধি": "Example: 250 to 280 is a 12% increase", "সূত্র: অংশ × 100 ÷ শতাংশ": "Formula: Part × 100 ÷ Percent", "উদাহরণ: 30 হলো সংখ্যার 12% হলে সংখ্যাটা 250": "Example: if 30 is 12% of a number, the number is 250", "আপডেট আছে কিনা দেখুন": "Check for updates", "দেখা হচ্ছে…": "Checking…", "নতুন ভার্সন ডাউনলোড করুন": "Download new version", "চাপলে ডাউনলোড পাতা ব্রাউজারে খুলবে। সেখান থেকে release লেখা APK নামিয়ে ইনস্টল করুন।": "Tapping opens the download page in your browser. Download the APK marked release from there and install it.", "✔ সর্বশেষ ভার্সনেই আছেন": "✔ You are on the latest version", "আপডেট দেখা যায়নি। ইন্টারনেট চালু আছে কিনা দেখে পরে চেষ্টা করুন।": "Could not check for updates. Check your internet connection and try again later.", "✖ দেখা যায়নি": "✖ Could not check", "সংস্করণ": "Version", "পেজ লোড": "Page load", "মি.সে.": "ms", "প্রথম দৃশ্য": "First paint", "© 2026 আব্দুল কাদের": "© 2026 Abdul Kader", "সময় রূপান্তর": "Time Converter", "সময়": "Time", "যেকোনো ঘরে সময় লিখুন ও ইউনিট বাছুন": "Enter time in either box and choose a unit", "মিলিসেকেন্ড": "Millisecond (ms)", "সেকেন্ড": "Second (s)", "মিনিট": "Minute (min)", "ঘন্টা": "Hour (h)", "সপ্তাহ": "Week", "বছর": "Year", "1 মিনিট = 60 সেকেন্ড · 1 ঘন্টা = 60 মিনিট": "1 minute = 60 seconds  ·  1 hour = 60 minutes", "1 দিন = 24 ঘন্টা · 1 সপ্তাহ = 7 দিন": "1 day = 24 hours  ·  1 week = 7 days", "1 মাস = 30 দিন · 1 বছর = 365 দিন": "1 month = 30 days  ·  1 year = 365 days", "পিকোসেকেন্ড": "Picosecond (ps)", "ন্যানোসেকেন্ড": "Nanosecond (ns)", "মাইক্রোসেকেন্ড": "Microsecond (µs)", "দশক": "Decade", "শতাব্দী": "Century", "সহস্রাব্দ": "Millennium", "1 সেকেন্ড = 1000 মিলিসেকেন্ড · 1 মিলিসেকেন্ড = 1000 মাইক্রোসেকেন্ড": "1 second = 1000 milliseconds  ·  1 millisecond = 1000 microseconds", "1 মাইক্রোসেকেন্ড = 1000 ন্যানোসেকেন্ড · 1 ন্যানোসেকেন্ড = 1000 পিকোসেকেন্ড": "1 microsecond = 1000 nanoseconds  ·  1 nanosecond = 1000 picoseconds", "1 দশক = 10 বছর · 1 শতাব্দী = 100 বছর · 1 সহস্রাব্দ = 1000 বছর": "1 decade = 10 years  ·  1 century = 100 years  ·  1 millennium = 1000 years"},ENC={"cl|গজ": "Goj", "int|রূপান্তর": "Morph", "pt|শতকরা": "What", "pt|কত": "percent", "pt|বাড়া-কমার": "Change", "pt|হার": "rate", "pt|মূল": "Original", "pt|সংখ্যা": "number", "del|মুছুন": "Delete", "cfreset|সব মুছুন": "Clear all", "ia|রূপান্তর": "Morph", "intcur|রূপান্তর": "Morph", "cu|হাত": "Hat", "cu|ফুট": "Feet"},ENS={"পিকোসেকেন্ড": "ps", "ন্যানোসেকেন্ড": "ns", "মাইক্রোসেকেন্ড": "µs", "দশক": "decade", "শতাব্দী": "century", "সহস্রাব্দ": "millennium", "মিলিসেকেন্ড": "ms", "সেকেন্ড": "sec", "মিনিট": "min", "ঘন্টা": "hr", "সপ্তাহ": "week", "দিন": "day", "মাস": "month", "বছর": "year", "কেজি": "kg", "আউন্স": "oz", "পাউন্ড": "lb", "কুইন্টাল": "quintal", "মেট্রিক টন": "metric ton", "মাইল": "mi", "গজ-গিরা": "Goj-Gira", "ইঞ্চি থেকে": "Inches to", "থেকে": "to", "→ ইঞ্চি": "→ in", "দাম": "Price", "প্রায়": "Approx.", "মিটার": "m", "কিলোমিটার": "km", "সেন্টিমিটার": "cm", "মিলিমিটার": "mm", "চিরাই কাঠ": "Sawn timber", "গোল কাঠ": "Round log", "মোট মাস": "Total months", "মোট সপ্তাহ": "Total weeks", "মোট দিন": "Total days", "মোট ঘণ্টা": "Total hours", "জন্মবার": "Day of birth", "পরের জন্মদিন": "Next birthday", "মিলিলিটার": "ml", "সংস্করণ": "Version", "পেজ লোড": "Page load", "প্রথম দৃশ্য": "First paint", "মি.সে.": "ms", "আব্দুল কাদের": "Abdul Kader", "বরফ জমে": "Freezing", "ঘরের তাপমাত্রা": "Room temp", "শরীর": "Body", "পানি ফোটে": "Boiling", "জানুয়ারি": "January", "ফেব্রুয়ারি": "February", "মার্চ": "March", "এপ্রিল": "April", "মে": "May", "জুন": "June", "জুলাই": "July", "আগস্ট": "August", "সেপ্টেম্বর": "September", "অক্টোবর": "October", "নভেম্বর": "November", "ডিসেম্বর": "December", "রবিবার": "Sunday", "সোমবার": "Monday", "মঙ্গলবার": "Tuesday", "বুধবার": "Wednesday", "বৃহস্পতিবার": "Thursday", "শুক্রবার": "Friday", "শনিবার": "Saturday", "জন্মতারিখ": "Date of birth", "হিসাব করা তারিখ": "Calculated on", "সূত্র": "Formula", "উদাহরণ": "Example", "ধাপ": "Steps", "মোট দাম": "Total price", "মোট": "Total", "মিলিগ্রাম": "mg", "গ্রাম": "g", "ভরি": "Vori", "তোলা": "Tola", "আনা": "Ana", "রতি": "Roti", "সের": "Ser", "পোয়া": "Poa", "ছটাক": "Chhotak", "মণ": "Mon", "ইঞ্চি": "in", "ফুট": "ft", "হাত": "Hat", "গজ": "Goj", "গিরা": "Gira", "রশি": "Roshi", "মিলি": "ml", "লিটার": "liter", "ঘনমিটার": "cubic meter", "চা চামচ": "teaspoon", "টেবিল চামচ": "tablespoon", "কাপ (US)": "cup (US)", "গ্যালন (US)": "gallon (US)", "গ্যালন (UK)": "gallon (UK)", "বাইট": "byte", "বিট": "bit", "প্রতি": "per", "দর": "rate", "পিস": "pcs", "চিরাই": "Sawn", "গোল": "Round", "ছাল বাদ": "bark deduction", "বেড়": "girth", "কাঠের হিসাব": "Timber calculation", "কাপড়ের হিসাব": "Cloth calculation", "কাপড়": "Cloth", "শতকরা হিসাব": "Percentage calculation", "বয়স": "Age", "ওজন": "Weight", "দৈর্ঘ্য": "Length", "বৃদ্ধি": "increase", "হ্রাস": "decrease", "হলে": "→"},ENRX=null,ENRULES=null,LANG_RX=/[\u0980-\u09E5\u09F0\u09F1\u09F4-\u09FF]/,enObs=null;
 EN["প্রচলিত নিয়ম"]="Common rule";EN["ঐতিহ্যবাহী"]="Traditional";
@@ -2133,6 +2189,7 @@ EN["1 কেজি = 4 পোয়া = 0.025 মণ  ·  1 পোয়া = 2
 EN["1 সের = 933.12 গ্রাম = 16 ছটাক (1 সের ≠ 4 পোয়া)  ·  1 ছটাক = 58.32 গ্রাম"]="1 Ser = 933.12 g = 16 Chhotak (1 Ser ≠ 4 Poa)  ·  1 Chhotak = 58.32 g";
 EN["40 কেজি = 42.866941 সের (1 মণ ≠ 40 সের)"]="40 kg = 42.866941 Ser (1 Mon ≠ 40 Ser)";
 EN["নোট:"]="Note:";
+EN["ক্যালকুলেটর মোড"]="Calculator mode";EN["দোকান মোড"]="Shop mode";EN["সাধারণ মোড"]="Standard mode";
 (function(){var n={};Object.keys(EN).forEach(function(k){n[toEn(k).replace(/\s+/g," ")]=EN[k]});EN=n;var c={};Object.keys(ENC).forEach(function(k){c[toEn(k).replace(/\s+/g," ")]=ENC[k]});ENC=c;
  var ks=Object.keys(ENS).sort(function(a,b){return b.length-a.length}).map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")});
  ENRX=new RegExp("(?<![\\u0980-\\u09F1\\u09F4-\\u09FF])(?:"+ks.join("|")+")(?![\\u0980-\\u09F1\\u09F4-\\u09FF])","g");
@@ -2225,6 +2282,11 @@ function secLbl(){["cl","tm","pcp"].forEach(function(id){var s=$("sll_"+id);if(s
    secLbl()})});
  secLbl()})();
 
+/* কাঠের CFT: ইংরেজি ঘরের নাম ছোট ফন্টে */
+(function(){var pn=$("tm");if(!pn)return;var busy=0;
+ function mark(){if(busy)return;busy=1;try{pn.querySelectorAll(".cfg label .lt").forEach(function(l){var en=/^\s*[A-Za-z]/.test(l.textContent);if(l.classList.contains("en")!==en)l.classList.toggle("en",en)})}catch(e){}busy=0}
+ try{new MutationObserver(mark).observe(pn,{childList:true,subtree:true,characterData:true})}catch(e){}
+ mark()})();
 /* শিরোনাম এক লাইনে রাখতে ফন্ট ছোট করা (ইংলিশে লম্বা নাম) */
 var ftRaf=0;
 function fitTitles(){var sp=document.getElementById("ftm");if(!sp){sp=document.createElement("span");sp.id="ftm";sp.style.cssText="position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;pointer-events:none";document.body.appendChild(sp)}
