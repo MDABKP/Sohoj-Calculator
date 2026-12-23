@@ -950,12 +950,55 @@ function qToNum(q){
 function capQ(q){ /* খুব বড় ভগ্নাংশ হলে ৬০ অঙ্কে ছেঁটে রাখি, যাতে ধীর না হয় */
   if(q.n.toString().length<=300&&q.d.toString().length<=300)return q;
   var r=qSig(q,60);return r[1]>=0?Q(r[0],10n**BigInt(r[1])):Q(r[0]*10n**BigInt(-r[1]),1n)}
-function setHid(s,q){if(!q||q.nan)return null;q=capQ(q);return{s:s,q:q,a:qAbs(q)}}
-/* ফল-স্ট্রিং দিয়ে শুরু হলে (এবং সংখ্যাটা সেখানেই শেষ হলে) লুকানো পূর্ণ মানের জায়গা (অঙ্ক শুরুর অবস্থান) */
-function hidLead(e){
-  if(!hqv||e.indexOf(hqv.s)!==0)return -1;
-  if(/[\d.]/.test(e.charAt(hqv.s.length)))return -1;
-  return hqv.s.charAt(0)==="\u2212"?1:0}
+/* ===== নির্ভুল মানের "চিহ্ন" (token): অভিব্যক্তির যেকোনো জায়গার একটি সংখ্যার পূর্ণ নির্ভুল মান =====
+   token = {s: সংখ্যার অঙ্ক-লেখা (চিহ্ন ছাড়া), at: অভিব্যক্তিতে শুরুর অবস্থান, a: নির্ভুল মান (ধনাত্মক ভগ্নাংশ)}
+   অভিব্যক্তির লেখা বদলে গেলে (token আর হুবহু না মিললে) সেটি আর ব্যবহার হয় না, মুছে যায়। */
+function tokValid(e,t){return e.substr(t.at,t.s.length)===t.s&&!/[\d.]/.test(e.charAt(t.at-1))&&!/[\d.]/.test(e.charAt(t.at+t.s.length))}
+function tokAt(e,i,txt){if(hqv)for(var j=0;j<hqv.length;j++){var t=hqv[j];if(t.at===i&&t.s===txt&&tokValid(e,t))return t.a}return null}
+function validToks(e){var r=[];if(hqv)for(var j=0;j<hqv.length;j++)if(tokValid(e,hqv[j]))r.push(hqv[j]);r.sort(function(x,y){return x.at-y.at});var u=[];for(var k=0;k<r.length;k++){if(u.length&&u[u.length-1].at===r[k].at)u[u.length-1]=r[k];else u.push(r[k])}return u}
+function pruneTok(){if(hqv){hqv=hqv.filter(function(t){return tokValid(expr,t)});if(!hqv.length)hqv=null}}
+var curToks=null;
+function sentTok(txt){if(txt.length>SENT.length&&txt.indexOf(SENT)===0&&curToks){var k=+txt.slice(SENT.length);return curToks[k]||null}return null}
+/* "=" এর ফল: পর্দার লেখার সাথে নির্ভুল মান না মিললে token বানানো হয় না */
+function setHid(s,q){
+  if(!q||q.nan)return null;q=capQ(q);
+  var neg=s.charAt(0)==="\u2212",d=neg?s.slice(1):s;
+  if(!/^\d+\.?\d*$/.test(d))return null;
+  var a=qAbs(q);if(qToNum(a)!==parseFloat(d))return null;
+  return[{s:d,at:neg?1:0,a:a}]}
+function qStr(q){return q.n+"/"+q.d}
+function qParse(str){
+  var m=/^(-?\d{1,400})\/(\d{1,400})$/.exec(String(str));if(!m)return null;
+  try{var n=BigInt(m[1]),d=BigInt(m[2]);if(d<=0n)return null;return Q(n,d)}catch(e){return null}}
+/* মেমরির নির্ভুল মান: সংরক্ষিত ভগ্নাংশ আর পর্দার সংখ্যা না মিললে ব্যবহার হয় না */
+var memQ=null;
+(function(){var sq=load("calc_memq");if(sq){var q=qParse(sq);if(q&&!q.nan&&qToNum(q)===memory)memQ=q}})();
+function memBase(){
+  if(memQ&&!memQ.nan&&qToNum(memQ)===memory)return memQ;
+  if(memory===0)return Q(0n,1n);
+  var s=plain(Math.abs(memory)),l=s===null?null:qLit(s);
+  if(l===null||l.nan)return Q(0n,1n);
+  return memory<0?qNeg(l):l}
+function memExact(){return(memory!==0&&memQ&&!memQ.nan&&qToNum(memQ)===memory)?qAbs(memQ):null}
+/* ইতিহাস: ফল যদি নিজের দশমিক লেখার সমান না হয় (যেমন ১০/৩), তবেই ভগ্নাংশ জমা রাখি */
+function histQ(r,q){
+  if(!q||q.nan)return null;
+  var s=String(r),neg=s.charAt(0)==="\u2212";if(neg)s=s.slice(1);
+  if(!/^\d+\.?\d*$/.test(s))return null;
+  q=capQ(q);if((q.n<0n)!==neg&&q.n!==0n)return null;
+  var a=qAbs(q);if(qToNum(a)!==parseFloat(s))return null;
+  var lit=qLit(s);if(lit&&!lit.nan&&lit.n===a.n&&lit.d===a.d)return null;
+  return qStr(q)}
+function histTok(it){
+  try{
+    if(!it||typeof it.q!=="string")return null;
+    var q=qParse(it.q);if(!q||q.nan)return null;
+    var s=String(it.r),neg=s.charAt(0)==="\u2212";if(neg)s=s.slice(1);
+    if(!/^\d+\.?\d*$/.test(s))return null;
+    if((q.n<0n)!==neg&&q.n!==0n)return null;
+    var a=qAbs(q);if(qToNum(a)!==parseFloat(s))return null;
+    return[{s:s,at:neg?1:0,a:a}]
+  }catch(e){return null}}
 /* যোগ-বিয়োগে দশমিক ঘর অনুযায়ী গোল (মেমরির জন্য) */
 function decs(x){var s=plain(x);if(s===null)return 15;var i=s.indexOf(".");return i<0?0:s.length-i-1}
 function addSubD(a,op,b){var r=op==="+"?a+b:a-b;if(!isFinite(r))return r;var d=Math.min(100,Math.max(decs(a),decs(b)));return parseFloat(r.toFixed(d))}
@@ -967,13 +1010,13 @@ function applyOpQ(a,op,b,pc){
 
 /* দোকান মোড: বাঁ থেকে ডানে */
 function parseLTR(e){
-  var i=0,n=e.length,hp=hidLead(e);
+  var i=0,n=e.length;
   function num(){
     var neg=false;if(e.charAt(i)==="\u2212"){neg=true;i++}
     var v;
     if(e.charAt(i)==="("){i++;var g=seq(true);if(g===null||g.trail||e.charAt(i)!==")")return null;i++;v=g.q}
     else{var m=/^(\d+\.?\d*|\.\d*)/.exec(e.slice(i));if(!m)return null;
-      v=(hp>=0&&i===hp)?hqv.a:qLit(m[0]);i+=m[0].length;if(v===null)return null}
+      v=tokAt(e,i,m[0])||qLit(m[0]);i+=m[0].length;if(v===null)return null}
     return neg?qNeg(v):v}
   function seq(inner){
     var a=num();if(a===null)return null;
@@ -995,16 +1038,16 @@ function calcQ(t){
   function prim(){
     var c=t.charAt(i);
     if(c==="-"){i++;return qNeg(prim())}
-    if(c==="+"){i++;return prim()}
+    if(c==="+"){i++;if(t.charAt(i)==="+"){bad=true;return QN}return prim()}
     if(c==="("){i++;var v=ex();if(t.charAt(i)!==")"){bad=true;return QN}i++;return v}
     var m=/^(\d+\.?\d*|\.\d+)/.exec(t.slice(i));if(!m){bad=true;return QN}
-    i+=m[0].length;var r=m[0]===SENT?hqv.a:qLit(m[0]);return r===null?QN:r}
+    i+=m[0].length;var r=sentTok(m[0])||qLit(m[0]);return r===null?QN:r}
   function term(){var a=prim();while(!bad&&i<n&&(t.charAt(i)==="*"||t.charAt(i)==="/")){var o=t.charAt(i++),b=prim();a=o==="*"?qMul(a,b):qDiv(a,b)}return a}
-  function ex(){var a=term();while(!bad&&i<n&&(t.charAt(i)==="+"||t.charAt(i)==="-")){var o=t.charAt(i++),b=term();a=o==="+"?qAdd(a,b):qSub(a,b)}return a}
+  function ex(){var a=term();while(!bad&&i<n&&(t.charAt(i)==="+"||t.charAt(i)==="-")){var o=t.charAt(i++);if(o==="+"&&t.charAt(i)==="+"){bad=true;return QN}var b=term();a=o==="+"?qAdd(a,b):qSub(a,b)}return a}
   var v=ex();return(bad||i<n)?null:v}
 function evalExprNormal(e){
-  var hp=hidLead(e);
-  if(hp>=0)e=e.slice(0,hp)+SENT+e.slice(hqv.s.length);
+  curToks=[];var vt=validToks(e);
+  for(var j=vt.length-1;j>=0;j--){curToks[j]=vt[j].a;e=e.slice(0,vt[j].at)+SENT+j+e.slice(vt[j].at+vt[j].s.length)}
   var t=e.replace(/\u00d7/g,"*").replace(/\u00f7/g,"/").replace(/\u2212/g,"-");
   t=t.replace(/[+\-*\/.(]+$/,"");
   var pm;while((pm=/(?<=[\d)])([+\-])(\d+\.?\d*|\.\d+)%(?![*\/])/.exec(t))){var st=grpStart(t,pm.index),L=t.slice(st,pm.index);t=t.slice(0,st)+"("+L+pm[1]+"(("+L+")*"+pm[2]+"/100))"+t.slice(pm.index+pm[0].length)}
@@ -1074,6 +1117,7 @@ function toggleMode(){setMode(NM()?"shop":"normal");applySet()}
 function current(){var v=evalExpr(expr);return v===null?0:v}
 function lastNum(){var m=expr.match(/\d+\.?\d*$|\.\d*$/);return m?m[0]:null}
 function render(){
+  pruneTok();
   document.getElementById("mem").textContent=memory!==0?"m "+fmtVal(memory):"";
   var sub=document.getElementById("sub"),main=document.getElementById("main");
   if(isErr){sub.textContent=fmtExpr(lastExpr);main.textContent="ত্রুটি"}
@@ -1125,29 +1169,30 @@ function press(k){
   else if(k==="back"){expr=expr.slice(0,-1);if(S.rpb!==false)riseBack()}
   else if(k==="="){var v=evalExpr(expr),_hq=evalQ;
     if(v!==null&&!(NM()&&/[+×÷−]$/.test(expr))&&/[+×÷−%]/.test(expr.replace(/^−/,""))){
-      lastExpr=expr;var ps=isFinite(v)?plain(parseFloat(v.toPrecision(15))):null;if(ps===null){expr="";isErr=true;done=true}else{var _pn=noteFor(lastExpr,v);expr=ps.replace("-","−");done=true;pnote=_pn;pnoteRes=expr;hqv=setHid(expr,_hq);addHist(lastExpr,expr,null,null,_pn);riseMain()}}else if(S.rpe!==false)riseMain()}
-  else if(k==="mc"){memory=0;save("calc_mem",0)}
+      lastExpr=expr;var ps=isFinite(v)?plain(parseFloat(v.toPrecision(15))):null;if(ps===null){expr="";isErr=true;done=true}else{var _pn=noteFor(lastExpr,v);expr=ps.replace("-","−");done=true;pnote=_pn;pnoteRes=expr;hqv=setHid(expr,_hq);addHist(lastExpr,expr,null,null,_pn,_hq);riseMain()}}else if(S.rpe!==false)riseMain()}
+  else if(k==="mc"){memory=0;memQ=null;save("calc_mem",0);save("calc_memq","")}
   else if(k==="m+"||k==="m-"){
     var _v=expr===""?null:evalExpr(expr),_hq=evalQ;
     if(_v!==null&&isFinite(_v)){
       var _m=addSubD(memory,k==="m+"?"+":"−",_v);
       if(isFinite(_m)){
-        memory=parseFloat(_m.toPrecision(15));save("calc_mem",memory);
+        var _mq=null,_mn;if(_hq&&!_hq.nan){_mq=capQ(k==="m+"?qAdd(memBase(),_hq):qSub(memBase(),_hq));_mn=qToNum(_mq);if(!isFinite(_mn))_mq=null}
+        memory=_mq?_mn:parseFloat(_m.toPrecision(15));memQ=_mq;save("calc_mem",memory);save("calc_memq",memQ?qStr(memQ):"");
         if(!done){var _ps=plain(parseFloat(_v.toPrecision(15))),_pn="";
           if(_ps!==null){
-            if(/[+×÷−%]/.test(expr.replace(/^−/,""))){lastExpr=expr;_pn=noteFor(expr,_v);addHist(lastExpr,_ps.replace("-","−"),null,null,_pn)}else lastExpr="";
+            if(/[+×÷−%]/.test(expr.replace(/^−/,""))){lastExpr=expr;_pn=noteFor(expr,_v);addHist(lastExpr,_ps.replace("-","−"),null,null,_pn,_hq)}else lastExpr="";
             expr=_ps.replace("-","−");done=true;hqv=setHid(expr,_hq);pnote=_pn;pnoteRes=expr;riseMain()}}
       }
     }
   }
-  else if(k==="mr"){var s=plain(Math.abs(memory))||"0";var tn=expr.match(/\d+\.?\d*%?$|\.\d*$/);if(tn)expr=expr.slice(0,tn.index);expr+=memory<0?"−"+s:s}
+  else if(k==="mr"){var s=plain(Math.abs(memory))||"0";var tn=expr.match(/\d+\.?\d*%?$|\.\d*$/);if(tn)expr=expr.slice(0,tn.index);var _at=expr.length+(memory<0?1:0);expr+=memory<0?"−"+s:s;var _ma=memExact();if(_ma){hqv=(hqv||[]).filter(function(t){return t.at!==_at&&tokValid(expr,t)});hqv.push({s:s,at:_at,a:_ma})}}
   render();
 }
 try{hist=JSON.parse(load("calc_hist")||"[]")}catch(e){hist=[]}
 if(!Array.isArray(hist))hist=[];
 var CLOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>';
 function hEsc(v){return String(v).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
-function addHist(e,r,x,u,n){var o={e:e,r:r,t:Date.now()};if(n)o.n=String(n).slice(0,160);if(x)o.x=String(x).slice(0,80);if(u)o.u=String(u).slice(0,20);hist.push(o);if(hist.length>200)hist.shift();save("calc_hist",JSON.stringify(hist));if(histOpen)renderHist()}
+function addHist(e,r,x,u,n,q){var o={e:e,r:r,t:Date.now()};if(n)o.n=String(n).slice(0,160);if(x)o.x=String(x).slice(0,80);if(u)o.u=String(u).slice(0,20);var _qs=histQ(r,q);if(_qs)o.q=_qs;hist.push(o);if(hist.length>200)hist.shift();save("calc_hist",JSON.stringify(hist));if(histOpen)renderHist()}
 function bnClock(d){var h=d.getHours(),m=d.getMinutes();if(LANG==="en")return(h%12||12)+":"+(m<10?"0":"")+m+" "+(h<12?"AM":"PM");var p=h<4?"রাত":h<6?"ভোর":h<12?"সকাল":h<15?"দুপুর":h<18?"বিকাল":h<20?"সন্ধ্যা":"রাত";return p+" "+(h%12||12)+":"+(m<10?"0":"")+m}
 var TRASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
 function dayLabel(d){
@@ -1215,7 +1260,7 @@ document.getElementById("hist").addEventListener("click",function(e){
   if(selMode){var gl0=e.target.closest(".hgl[data-g]");if(gl0){selGroup(+gl0.dataset.g);return}var en0=e.target.closest(".ent");if(en0)selToggle(+en0.dataset.i);return}
   var dl=e.target.closest("[data-del]");if(dl){animDel(dl);return}if(swFired){swFired=false;return}if(lpFired){lpFired=false;return}var sw0=e.target.closest(".hsw");if(sw0&&sw0.dataset.open){swClose(sw0);return}var n=e.target.closest(".ent");if(!n)return;
   var it=hist[+n.dataset.i];if(!it)return;
-  lastExpr=it.e;expr=String(it.r);hqv=null;done=true;pnote="";toggleHist();render();
+  lastExpr=it.e;expr=String(it.r);hqv=histTok(it);done=true;pnote="";toggleHist();render();
 });
 (function(){var pad=document.getElementById("pad");function go(e){var b=e.target.closest("button");if(b){fb(b);if(b.dataset.k==="C")swipeAway();press(b.dataset.k)}}pad.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse"&&e.button!==0)return;go(e)});pad.addEventListener("click",function(e){if(e.detail===0)go(e)})})();
 render();
