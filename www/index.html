@@ -957,7 +957,7 @@ function tokValid(e,t){return e.substr(t.at,t.s.length)===t.s&&!/[\d.]/.test(e.c
 function tokAt(e,i,txt){if(hqv)for(var j=0;j<hqv.length;j++){var t=hqv[j];if(t.at===i&&t.s===txt&&tokValid(e,t))return t.a}return null}
 function validToks(e){var r=[];if(hqv)for(var j=0;j<hqv.length;j++)if(tokValid(e,hqv[j]))r.push(hqv[j]);r.sort(function(x,y){return x.at-y.at});var u=[];for(var k=0;k<r.length;k++){if(u.length&&u[u.length-1].at===r[k].at)u[u.length-1]=r[k];else u.push(r[k])}return u}
 function pruneTok(){if(hqv){hqv=hqv.filter(function(t){return tokValid(expr,t)});if(!hqv.length)hqv=null}}
-var curToks=null;
+var curToks=null,lastTok=null,legacyPct=false;
 function sentTok(txt){if(txt.length>SENT.length&&txt.indexOf(SENT)===0&&curToks){var k=+txt.slice(SENT.length);return curToks[k]||null}return null}
 /* "=" এর ফল: পর্দার লেখার সাথে নির্ভুল মান না মিললে token বানানো হয় না */
 function setHid(s,q){
@@ -1012,7 +1012,7 @@ function applyOpQ(a,op,b,pc){
 function parseLTR(e){
   var i=0,n=e.length;
   function num(){
-    var neg=false;if(e.charAt(i)==="\u2212"){neg=true;i++}
+    var neg=false;while(e.charAt(i)==="\u2212"){neg=!neg;i++}
     var v;
     if(e.charAt(i)==="("){i++;var g=seq(true);if(g===null||g.trail||e.charAt(i)!==")")return null;i++;v=g.q}
     else{var m=/^(\d+\.?\d*|\.\d*)/.exec(e.slice(i));if(!m)return null;
@@ -1050,7 +1050,12 @@ function evalExprNormal(e){
   for(var j=vt.length-1;j>=0;j--){curToks[j]=vt[j].a;e=e.slice(0,vt[j].at)+SENT+j+e.slice(vt[j].at+vt[j].s.length)}
   var t=e.replace(/\u00d7/g,"*").replace(/\u00f7/g,"/").replace(/\u2212/g,"-");
   t=t.replace(/[+\-*\/.(]+$/,"");
-  var pm;while((pm=/(?<=[\d)])([+\-])(\d+\.?\d*|\.\d+)%(?![*\/])/.exec(t))){var st=grpStart(t,pm.index),L=t.slice(st,pm.index);t=t.slice(0,st)+"("+L+pm[1]+"(("+L+")*"+pm[2]+"/100))"+t.slice(pm.index+pm[0].length)}
+  var pm,rxA=legacyPct?/(?<=[\d)])([+\-])()(\d+\.?\d*|\.\d+)%(?![*\/])/g:/(?<=[\d)%])([+\-])(-?)(\d+\.?\d*|\.\d+)%(?![*\/])/g,from=0;
+  for(;;){rxA.lastIndex=from;pm=rxA.exec(t);if(!pm)break;
+    var st=grpStart(t,pm.index),L=t.slice(st,pm.index);
+    /* বাঁ দিকে শুধু হার (কোনো সাধারণ সংখ্যা নেই, যেমন 10%+5%) হলে সাধারণ শতাংশ (÷১০০) ধরে সরল যোগ-বিয়োগ হবে; পরিমাণ থাকলে বাঁ দিকের শতাংশ যোগ-বিয়োগ */
+    if(!legacyPct&&L.replace(/(\d+\.?\d*|\.\d+)%/g,"").search(/[\d.]/)<0){from=pm.index+pm[0].length;continue}
+    t=t.slice(0,st)+"("+L+pm[1]+"(("+L+")*"+pm[2]+pm[3]+"/100))"+t.slice(pm.index+pm[0].length);from=0}
   t=t.replace(/(\d+\.?\d*|\.\d+|\))%/g,"($1/100)");
   t=t.replace(/(^|[^\d.])0+(?=\d)/g,"$1");
   t=t.replace(/[+\-*\/.(]+$/,"");
@@ -1074,7 +1079,7 @@ function wrapLow(s){
   return cur}
 function noteForShop(e,v){
   var base=pctNoteShop(e,v);
-  var vo=evalExprNormal(e);
+  var vo;legacyPct=true;try{vo=evalExprNormal(e)}finally{legacyPct=false}
   if(vo!==null&&isFinite(vo)&&isFinite(v)&&Math.abs(vo-v)<=1e-9*Math.max(1,Math.abs(vo),Math.abs(v)))return base;
   var core=e.replace(/[+×÷−]+$/,"");
   var src=base?base.replace(/[+×÷−]+$/,""):(/%/.test(core)?"":core);
@@ -1153,7 +1158,7 @@ function press(k){
   pnote="";
   var isOp=/^[+×÷−]$/.test(k);
   if(isErr){isErr=false;expr="";lastExpr="";done=false;hqv=null}
-  if(done&&k==="back"&&lastExpr&&/^[\d.+×÷−%]+$/.test(lastExpr)&&parseLTR(lastExpr)!==null){expr=lastExpr;hqv=null;done=false;if(S.rpb!==false)riseBack();render();return}
+  if(done&&k==="back"&&lastExpr&&/^[\d.+×÷−%]+$/.test(lastExpr)&&parseLTR(lastExpr)!==null){expr=lastExpr;hqv=(lastTok&&lastTok.e===lastExpr&&lastTok.t.length)?lastTok.t.slice():null;done=false;if(S.rpb!==false)riseBack();render();return}
   if(done&&k==="="){if(S.rpe!==false)riseMain();return}
   if(done){if(/^[\d.]$/.test(k)||k==="mr"){expr="";hqv=null}done=false}
   if(/^\d$/.test(k)&&!/%$/.test(expr)){var _l=lastNum();if(_l==="0")expr=expr.slice(0,-1)+k;else if(_l===null||_l.replace(".","").length<MAXD)expr+=k}
@@ -1169,7 +1174,7 @@ function press(k){
   else if(k==="back"){expr=expr.slice(0,-1);if(S.rpb!==false)riseBack()}
   else if(k==="="){var v=evalExpr(expr),_hq=evalQ;
     if(v!==null&&!(NM()&&/[+×÷−]$/.test(expr))&&/[+×÷−%]/.test(expr.replace(/^−/,""))){
-      lastExpr=expr;var ps=isFinite(v)?plain(parseFloat(v.toPrecision(15))):null;if(ps===null){expr="";isErr=true;done=true}else{var _pn=noteFor(lastExpr,v);expr=ps.replace("-","−");done=true;pnote=_pn;pnoteRes=expr;hqv=setHid(expr,_hq);addHist(lastExpr,expr,null,null,_pn,_hq);riseMain()}}else if(S.rpe!==false)riseMain()}
+      lastExpr=expr;lastTok={e:expr,t:validToks(expr)};var ps=isFinite(v)?plain(parseFloat(v.toPrecision(15))):null;if(ps===null){expr="";isErr=true;done=true}else{var _pn=noteFor(lastExpr,v);expr=ps.replace("-","−");done=true;pnote=_pn;pnoteRes=expr;hqv=setHid(expr,_hq);addHist(lastExpr,expr,null,null,_pn,_hq);riseMain()}}else if(S.rpe!==false)riseMain()}
   else if(k==="mc"){memory=0;memQ=null;save("calc_mem",0);save("calc_memq","")}
   else if(k==="m+"||k==="m-"){
     var _v=expr===""?null:evalExpr(expr),_hq=evalQ;
@@ -1180,7 +1185,7 @@ function press(k){
         memory=_mq?_mn:parseFloat(_m.toPrecision(15));memQ=_mq;save("calc_mem",memory);save("calc_memq",memQ?qStr(memQ):"");
         if(!done){var _ps=plain(parseFloat(_v.toPrecision(15))),_pn="";
           if(_ps!==null){
-            if(/[+×÷−%]/.test(expr.replace(/^−/,""))){lastExpr=expr;_pn=noteFor(expr,_v);addHist(lastExpr,_ps.replace("-","−"),null,null,_pn,_hq)}else lastExpr="";
+            if(/[+×÷−%]/.test(expr.replace(/^−/,""))){lastExpr=expr;lastTok={e:expr,t:validToks(expr)};_pn=noteFor(expr,_v);addHist(lastExpr,_ps.replace("-","−"),null,null,_pn,_hq)}else lastExpr="";
             expr=_ps.replace("-","−");done=true;hqv=setHid(expr,_hq);pnote=_pn;pnoteRes=expr;riseMain()}}
       }
     }
@@ -1260,7 +1265,7 @@ document.getElementById("hist").addEventListener("click",function(e){
   if(selMode){var gl0=e.target.closest(".hgl[data-g]");if(gl0){selGroup(+gl0.dataset.g);return}var en0=e.target.closest(".ent");if(en0)selToggle(+en0.dataset.i);return}
   var dl=e.target.closest("[data-del]");if(dl){animDel(dl);return}if(swFired){swFired=false;return}if(lpFired){lpFired=false;return}var sw0=e.target.closest(".hsw");if(sw0&&sw0.dataset.open){swClose(sw0);return}var n=e.target.closest(".ent");if(!n)return;
   var it=hist[+n.dataset.i];if(!it)return;
-  lastExpr=it.e;expr=String(it.r);hqv=histTok(it);done=true;pnote="";toggleHist();render();
+  lastExpr=it.e;lastTok=null;expr=String(it.r);hqv=histTok(it);done=true;pnote="";toggleHist();render();
 });
 (function(){var pad=document.getElementById("pad");function go(e){var b=e.target.closest("button");if(b){fb(b);if(b.dataset.k==="C")swipeAway();press(b.dataset.k)}}pad.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse"&&e.button!==0)return;go(e)});pad.addEventListener("click",function(e){if(e.detail===0)go(e)})})();
 render();
