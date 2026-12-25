@@ -29,6 +29,12 @@ jobs:
         run: |
           find android/app/src/main/res -name 'ic_launcher*.webp' -delete
           cp -r icons/res/* android/app/src/main/res/
+      - name: Add in-app updater
+        run: |
+          cp native/*.java android/app/src/main/java/com/mycalc/app/
+          sed -i 's|</manifest>|    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />\n</manifest>|' android/app/src/main/AndroidManifest.xml
+          grep -q REQUEST_INSTALL_PACKAGES android/app/src/main/AndroidManifest.xml
+          grep -q 'cache-path' android/app/src/main/res/xml/file_paths.xml
       - name: Tweak colors and orientation
         run: |
           sed -i 's/#3F51B5/#16171A/g; s/#303F9F/#16171A/g' android/app/src/main/res/values/colors.xml || true
