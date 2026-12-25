@@ -1194,7 +1194,7 @@ function press(k){
   else if(k==="C"){expr="";lastExpr="";isErr=false;hqv=null}
   else if(k==="back"){expr=expr.slice(0,-1);if(S.rpb!==false)riseBack()}
   else if(k==="="){
-    if(!NM()&&/[+×÷−]$/.test(expr)){var _c=expr.replace(/[+×÷−]+$/,"");
+    if(/[+×÷−]$/.test(expr)){var _c=expr.replace(/[+×÷−]+$/,"");
       if(_c){if(!/[+×÷−%]/.test(_c.replace(/^−/,""))){toast("সংখ্যা দিন");if(S.rpe!==false)riseMain();render();return}expr=_c}}
     var v=evalExpr(expr),_hq=evalQ;
     if(v!==null&&!(NM()&&/[+×÷−]$/.test(expr))&&/[+×÷−%]/.test(expr.replace(/^−/,""))){
@@ -1207,7 +1207,7 @@ function press(k){
       if(isFinite(_m)){
         var _mq=null,_mn;if(_hq&&!_hq.nan){_mq=capQ(k==="m+"?qAdd(memBase(),_hq):qSub(memBase(),_hq));_mn=qToNum(_mq);if(!isFinite(_mn))_mq=null}
         memory=_mq?_mn:parseFloat(_m.toPrecision(15));memQ=_mq;save("calc_mem",memory);save("calc_memq",memQ?qStr(memQ):"");
-        if(!done){if(!NM())expr=expr.replace(/[+×÷−]+$/,"")||expr;var _ps=plain(parseFloat(_v.toPrecision(15))),_pn="";
+        if(!done){expr=expr.replace(/[+×÷−]+$/,"")||expr;var _ps=plain(parseFloat(_v.toPrecision(15))),_pn="";
           if(_ps!==null){
             if(/[+×÷−%]/.test(expr.replace(/^−/,""))){lastExpr=expr;lastTok={e:expr,t:validToks(expr)};_pn=noteFor(expr,_v);addHist(lastExpr,_ps.replace("-","−"),null,null,_pn,_hq)}else lastExpr="";
             expr=_ps.replace("-","−");done=true;hqv=setHid(expr,_hq);pnote=_pn;pnoteRes=expr;riseMain()}}
