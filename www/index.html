@@ -1077,7 +1077,24 @@ function wrapLow(s){
     if((op==="×"||op==="÷")&&low){cur="("+cur+")";low=false}
     cur+=op+b;if(op==="+"||op==="−")low=true}
   return cur}
+/* শুরুতে শতাংশ দিয়ে যোগ-বিয়োগ (যেমন 10%+5%, তারপর যা-ই থাকুক): 0.1 + (0.1-এর 5%) */
+function pctFirstNoteShop(e){
+  var c=e.replace(/[+×÷−]+$/,"");
+  if(!/^−?(\d+\.?\d*|\.\d+)%[+−]−?(\d+\.?\d*|\.\d+)%([+×÷−]−?(\d+\.?\d*|\.\d+)%?)*$/.test(c))return "";
+  var rx=/([+×÷−])(−?)(\d+\.?\d*|\.\d+)(%?)/g,m,out="",low=false;
+  while((m=rx.exec(c))){
+    var lv=evalExprShop(c.slice(0,m.index));if(lv===null||!isFinite(lv))return "";
+    var s=plain(parseFloat(lv.toPrecision(12)));if(s===null)return "";
+    s=s.replace("-","−");
+    if(!out)out=s;
+    var op=m[1],num=m[2]+m[3];
+    if(op==="+"||op==="−"){out+=op+(m[4]?"("+s+"-এর "+num+"%)":num);low=true}
+    else{
+      if(low){out="("+out+")";low=false}
+      out+=!m[4]?op+num:op==="×"?"×"+num+"÷100":"×100÷"+num}}
+  return out.length>160?"":out}
 function noteForShop(e,v){
+  var po=pctFirstNoteShop(e);if(po)return po;
   var base=pctNoteShop(e,v);
   var vo;legacyPct=true;try{vo=evalExprNormal(e)}finally{legacyPct=false}
   if(vo!==null&&isFinite(vo)&&isFinite(v)&&Math.abs(vo-v)<=1e-9*Math.max(1,Math.abs(vo),Math.abs(v)))return base;
@@ -2326,7 +2343,8 @@ EN["কমার ধরন"]="Comma style";EN["সংখ্যা দিন"]="E
   [/^(\d+) নং$/,"#$1"],
   [/নতুন ভার্সন আছে: (.+)/,"New version available: $1"],
   [/(\S+)-তে (\S+) হলে (\S+)-তে (\S+) হয়/,"If $2 out of $1, then $4 out of $3"],
-  [/(\S+) থেকে (\S+) হলে (\S+)% (বৃদ্ধি|হ্রাস)/,function(m,a,b,c,w){return a+" to "+b+" is a "+c+"% "+(w==="বৃদ্ধি"?"increase":"decrease")}]
+  [/([−-]?[\d.,]+)-এর ([\d.,]+)%/g,"$2% of $1"],
+ [/(\S+) থেকে (\S+) হলে (\S+)% (বৃদ্ধি|হ্রাস)/,function(m,a,b,c,w){return a+" to "+b+" is a "+c+"% "+(w==="বৃদ্ধি"?"increase":"decrease")}]
  ];
 })();
 function trLine(s,ctx){
