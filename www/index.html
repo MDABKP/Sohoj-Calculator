@@ -899,7 +899,7 @@ var expr="",lastExpr="",done=false,isErr=false,memory=0,histOpen=false,hist=[],M
 function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
 var sm=parseFloat(load("calc_mem"));if(isFinite(sm))memory=sm;
-function fmtNum(s){var p=s.split(".");p[0]=p[0].replace(S.cg==="intl"?/\B(?=(\d{3})+(?!\d))/g:/\B(?=(\d\d)*\d{3}(?!\d))/g,",");return p.join(".")}
+function fmtNum(s){var p=s.split(".");p[0]=p[0].replace(S&&S.cg==="intl"?/\B(?=(\d{3})+(?!\d))/g:/\B(?=(\d\d)*\d{3}(?!\d))/g,",");return p.join(".")}
 function fmtExpr(e){return e.replace(/\d+\.?\d*|\.\d+/g,fmtNum).replace(/([+×÷−])/g," $1 ").replace(/([+×÷])\s+−\s+/g,"$1 −").replace(/\(\s*−/g,"(−").replace(/^\s*−\s*/,"−").trim()}
 function plain(n){var s=String(n);if(!/e/i.test(s))return s;var m=s.match(/^(-?)(\d)(?:\.(\d+))?e([+-])(\d+)$/);if(!m)return null;var sg=m[1],d=m[2]+(m[3]||""),ex=+m[5];
   if(m[4]==="-")return sg+"0."+"0".repeat(ex-1)+d;
