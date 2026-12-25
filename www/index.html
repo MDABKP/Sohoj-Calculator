@@ -1020,13 +1020,17 @@ function parseLTR(e){
     return neg?qNeg(v):v}
   function seq(inner){
     var a=num();if(a===null)return null;
-    if(e.charAt(i)==="%"){a=qDiv(a,Q100);i++}
+    var pure=false; /* বাঁ দিকে শুধু শতাংশ থাকলে (10%+5%) সরল যোগ-বিয়োগ */
+    if(e.charAt(i)==="%"){a=qDiv(a,Q100);i++;pure=true}
     var last=null,trail=null;
     while(i<n&&!(inner&&e.charAt(i)===")")){
       var op=e.charAt(i);if(!/[+\u00d7\u00f7\u2212]/.test(op))return null;i++;
       var b=num();if(b===null){trail=op;break}
       var pc=false;if(e.charAt(i)==="%"){pc=true;i++}
-      last={op:op,n:qToNum(b),pct:pc};a=applyOpQ(a,op,b,pc)}
+      last={op:op,n:qToNum(b),pct:pc};
+      var addsub=op==="+"||op==="\u2212";
+      if(pure&&pc&&addsub)a=applyOpQ(a,op,qDiv(b,Q100),false);
+      else{a=applyOpQ(a,op,b,pc);pure=pure&&pc&&!addsub}}
     return{v:qToNum(a),q:a,last:last,trail:trail}}
   var R=seq(false);if(R!==null&&i<n)return null;if(R!==null)lastQ=R.q;return R}
 function evalExprShop(e){var P=parseLTR(e);return P===null?null:P.v}
@@ -1077,22 +1081,24 @@ function wrapLow(s){
     if((op==="×"||op==="÷")&&low){cur="("+cur+")";low=false}
     cur+=op+b;if(op==="+"||op==="−")low=true}
   return cur}
-/* শুরুতে শতাংশ দিয়ে যোগ-বিয়োগ (যেমন 10%+5%, তারপর যা-ই থাকুক): 0.1 + (0.1-এর 5%) */
+/* শুরুতে শতাংশ দিয়ে যোগ-বিয়োগ: পরে গুণ-ভাগ থাকলে বন্ধনী, যেমন (10%+5%)×2 */
 function pctFirstNoteShop(e){
   var c=e.replace(/[+×÷−]+$/,"");
   if(!/^−?(\d+\.?\d*|\.\d+)%[+−]−?(\d+\.?\d*|\.\d+)%([+×÷−]−?(\d+\.?\d*|\.\d+)%?)*$/.test(c))return "";
-  var rx=/([+×÷−])(−?)(\d+\.?\d*|\.\d+)(%?)/g,m,out="",low=false;
+  var rx=/([+×÷−])(−?)(\d+\.?\d*|\.\d+)(%?)/g,m,out=/^−?[\d.]+%/.exec(c)[0],low=false,pure=true,changed=false;
   while((m=rx.exec(c))){
     var lv=evalExprShop(c.slice(0,m.index));if(lv===null||!isFinite(lv))return "";
     var s=plain(parseFloat(lv.toPrecision(12)));if(s===null)return "";
     s=s.replace("-","−");
-    if(!out)out=s;
     var op=m[1],num=m[2]+m[3];
-    if(op==="+"||op==="−"){out+=op+(m[4]?"("+s+"-এর "+num+"%)":num);low=true}
+    if(op==="+"||op==="−"){
+      if(m[4]&&pure)out+=op+num+"%";
+      else{out+=op+(m[4]?"("+s+"-এর "+num+"%)":num);if(m[4])changed=true;pure=false}
+      low=true}
     else{
-      if(low){out="("+out+")";low=false}
-      out+=!m[4]?op+num:op==="×"?"×"+num+"÷100":"×100÷"+num}}
-  return out.length>160?"":out}
+      if(low){out="("+out+")";low=false;changed=true}
+      out+=op+num+m[4];if(!m[4])pure=false}}
+  return !changed||out.length>160?"":out}
 function noteForShop(e,v){
   var po=pctFirstNoteShop(e);if(po)return po;
   var base=pctNoteShop(e,v);
@@ -2204,9 +2210,20 @@ function updApi(n){return updGet("https://api.github.com/repos/"+REPO+"/releases
 function updAlt(){var P=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.CapacitorHttp;if(!(P&&P.get))return Promise.reject(new Error("no native"));
  return updGet("https://github.com/"+REPO+"/releases/latest",10000,"text/html").then(function(r){var m=String(r.url||"").match(/\/releases\/tag\/([^\/?#]+)/);if(!m)throw new Error("no tag");return{tag_name:decodeURIComponent(m[1]),html_url:r.url}})}
 function updLatest(){return updApi(1).catch(function(){return updApi(2)}).catch(function(){return updAlt()})}
+/* অ্যাপের ভেতরে APK নামানো: আগে release, না পেলে debug; ব্যর্থ হলে ব্রাউজার */
+var updPct=null;
+function updInstall(U,n,btn,msg,page){
+ var sp=btn.querySelector("span"),base="https://github.com/"+REPO+"/releases/download/v"+n+"/Sohoj-Calculator-v1."+n+"-";
+ btn.disabled=true;sp.textContent="নামানো হচ্ছে…";updPct=function(p){if(p.percent>=0)sp.textContent=conv("নামানো হচ্ছে… "+p.percent+"%")};
+ if(!U._on){U._on=true;U.addListener("progress",function(p){if(updPct)updPct(p)})}
+ U.install({url:base+"release.apk"}).catch(function(e){if(!/http 404/.test(e&&e.message))throw e;return U.install({url:base+"debug.apk"})})
+ .then(function(r){sp.textContent="ইনস্টল করুন";msg.textContent=r&&r.needPermission?"অনুমতি চালু করে ফিরে এসে আবার বোতামটি চাপুন।":"ইনস্টলের পর্দায় \"ইনস্টল\" বা \"আপডেট\" চাপুন।"})
+ .catch(function(){sp.textContent="আবার চেষ্টা করুন";msg.textContent="অ্যাপের ভেতরে নামানো যায়নি।";
+  if(!btn._alt){btn._alt=document.createElement("button");btn._alt.className="chk";btn._alt.textContent="ব্রাউজারে ডাউনলোড পাতা খুলুন";btn._alt.onclick=function(){openUrl(page)};btn.parentNode.appendChild(btn._alt)}})
+ .then(function(){updPct=null;btn.disabled=false})}
 function checkUpdate(){var st=$("aupd"),btn=$("a_upd"),lb=$("a_updl"),dn=$("a_close");st.textContent="";clearTimeout(btn._rt);btn.classList.remove("ok","bad");var DL="আপডেট আছে কিনা দেখুন",rst=function(){btn.classList.remove("ok","bad");lb.textContent=DL};lb.textContent="দেখা হচ্ছে…";btn.disabled=true;btn.style.display="";dn.className="done";
 updLatest().then(function(d){var latest=parseInt(String(d.tag_name||"").replace(/\D/g,""),10),cur=parseInt(String(APP_VERSION).split(".")[1],10),url=d.html_url||("https://github.com/"+REPO+"/releases/latest");if(!isFinite(latest)||!isFinite(cur))throw 0;
-if(latest>cur){var m=document.createElement("div");m.innerHTML="<b>"+conv("নতুন ভার্সন আছে: 1."+latest)+"</b>";var h=document.createElement("div");h.style.cssText="font-size:12.5px;margin-top:4px";h.textContent="চাপলে ডাউনলোড পাতা ব্রাউজারে খুলবে। সেখান থেকে release লেখা APK নামিয়ে ইনস্টল করুন।";var a=document.createElement("button");a.className="chk pri";a.innerHTML=IC_D+"<span>নতুন ভার্সন ডাউনলোড করুন</span>";a.onclick=function(){openUrl(url)};st.appendChild(m);st.appendChild(h);st.appendChild(a);btn.style.display="none";lb.textContent=DL;dn.className="done sec"}else{lb.textContent="✔ সর্বশেষ ভার্সনেই আছেন";btn.classList.add("ok");btn._rt=setTimeout(rst,3000)}}).catch(function(){st.textContent="আপডেট দেখা যায়নি। ইন্টারনেট চালু আছে কিনা দেখে পরে চেষ্টা করুন।";lb.textContent="✖ দেখা যায়নি";btn.classList.add("bad");btn._rt=setTimeout(rst,3000)}).then(function(){btn.disabled=false})}
+if(latest>cur){var m=document.createElement("div");m.innerHTML="<b>"+conv("নতুন ভার্সন আছে: 1."+latest)+"</b>";var h=document.createElement("div");h.style.cssText="font-size:12.5px;margin-top:4px";var U=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Updater;h.textContent=U?"চাপলে অ্যাপের ভেতরেই নামবে, তারপর \"ইনস্টল\" চাপুন।":"চাপলে ডাউনলোড পাতা ব্রাউজারে খুলবে। সেখান থেকে release লেখা APK নামিয়ে ইনস্টল করুন।";var a=document.createElement("button");a.className="chk pri";a.innerHTML=IC_D+"<span>নতুন ভার্সন ডাউনলোড করুন</span>";a.onclick=function(){if(U)updInstall(U,latest,a,h,url);else openUrl(url)};st.appendChild(m);st.appendChild(h);st.appendChild(a);btn.style.display="none";lb.textContent=DL;dn.className="done sec"}else{lb.textContent="✔ সর্বশেষ ভার্সনেই আছেন";btn.classList.add("ok");btn._rt=setTimeout(rst,3000)}}).catch(function(){st.textContent="আপডেট দেখা যায়নি। ইন্টারনেট চালু আছে কিনা দেখে পরে চেষ্টা করুন।";lb.textContent="✖ দেখা যায়নি";btn.classList.add("bad");btn._rt=setTimeout(rst,3000)}).then(function(){btn.disabled=false})}
 $("a_upd").onclick=checkUpdate;
 function openAbout(){$("aver").textContent=conv("সংস্করণ "+APP_VERSION);
  try{var pn=performance.getEntriesByType("navigation")[0],fc=performance.getEntriesByName("first-contentful-paint")[0],t=[];
