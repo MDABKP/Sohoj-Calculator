@@ -1176,7 +1176,7 @@ function toggleMode(){setMode(NM()?"shop":"normal");applySet()}
 function current(){var v=evalExpr(expr);return v===null?0:v}
 function lastNum(){var m=expr.match(/\d+\.?\d*$|\.\d*$/);return m?m[0]:null}
 function render(){
-  pruneTok();
+  pruneTok();saveCur();
   document.getElementById("mem").textContent=memory!==0?"m "+fmtVal(memory):"";
   var sub=document.getElementById("sub"),main=document.getElementById("main");
   if(isErr){sub.textContent=fmtExpr(lastExpr);main.textContent="ত্রুটি"}
@@ -2290,7 +2290,7 @@ function goBackOne(){
 }
 (function(){var A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;
  if(!A||!A.addListener)return;
- try{A.addListener("backButton",function(){if(!goBackOne()){try{A.exitApp()}catch(e){}}});nativeBack=true}catch(e){}
+ try{A.addListener("backButton",function(){if(!goBackOne()){try{A.minimizeApp()}catch(e){}}});nativeBack=true}catch(e){}
 })();
 
 var APP_VERSION="1.2";
@@ -2501,6 +2501,22 @@ function mdFade(){var l=document.querySelector("#menu .mdlist");if(!l)return;
   b.style.top=(l.offsetTop+pad)+"px";b.style.height=h+"px";b.style.transform="translateY("+y+"px)";return true}
  l.addEventListener("scroll",function(){if(!pos())return;b.classList.add("show");clearTimeout(tm);tm=setTimeout(function(){b.classList.remove("show")},700)},{passive:true});
  new MutationObserver(function(){b.classList.remove("show")}).observe(m,{attributes:true,attributeFilter:["hidden"]})})();
+/* চলতি হিসাব সংরক্ষণ: অ্যাপ বন্ধ হলেও ফিরে আসে */
+var curReady=false;
+function tokSave(a){return(a||[]).map(function(t){return{s:t.s,at:t.at,q:qStr(t.a)}})}
+function tokLoad(a){var r=[];(a||[]).forEach(function(t){var q=qParse(t.q);if(q&&!q.nan)r.push({s:String(t.s),at:+t.at,a:q})});return r}
+function saveCur(){
+  if(!curReady)return;
+  try{save("calc_cur",JSON.stringify({m:NM()?"normal":"shop",e:expr,l:lastExpr,d:done,er:isErr,h:tokSave(hqv),lt:lastTok?{e:lastTok.e,t:tokSave(lastTok.t)}:null,p:pnote,pr:pnoteRes,om:typeof otherMode!=="undefined"&&!!otherMode}))}catch(e){}}
+function restoreCur(){
+  try{var c=JSON.parse(load("calc_cur")||"null");
+    if(c&&c.m===(NM()?"normal":"shop")&&typeof c.e==="string"&&typeof c.l==="string"){
+      var h=tokLoad(c.h),lt=c.lt?{e:String(c.lt.e),t:tokLoad(c.lt.t)}:null;
+      expr=c.e;lastExpr=c.l;done=!!c.d;isErr=!!c.er;hqv=h.length?h:null;lastTok=lt;pnote=c.p||"";pnoteRes=c.pr||"";otherMode=!!c.om;
+      render()}
+  }catch(e){}
+  curReady=true}
+restoreCur();
 </script>
 </body>
 </html>
